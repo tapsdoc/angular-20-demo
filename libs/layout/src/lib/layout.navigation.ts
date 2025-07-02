@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { NavItem } from './layout.types';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LayoutNavigationService {
   private readonly _navigationItems = signal<NavItem[]>([
@@ -10,7 +10,7 @@ export class LayoutNavigationService {
       type: 'basic',
       label: 'Dashboard',
       path: '/dashboard',
-      icon: 'dashboard'
+      icon: 'home',
     },
     {
       type: 'group',
@@ -20,61 +20,60 @@ export class LayoutNavigationService {
           type: 'basic',
           label: 'Calendar',
           path: '/apps/calendar',
-          icon: 'calendar_month'
+          icon: 'calendar',
         },
         {
           type: 'basic',
           label: 'Contacts',
           path: '/apps/contacts',
-          icon: 'contacts'
+          icon: 'users',
         },
         {
           type: 'basic',
           label: 'Email',
           path: '/apps/email',
-          icon: 'email'
-        }
-      ]
+          icon: 'mail',
+        },
+      ],
     },
     {
-      type: 'divider'
+      type: 'divider',
     },
     {
       type: 'collapsible',
       label: 'User Interface',
-      icon: 'web',
+      icon: 'globe',
       children: [
         {
           type: 'basic',
           label: 'Typography',
           path: '/ui/typography',
-          icon: 'text_fields'
+          icon: 'type',
         },
         {
           type: 'basic',
           label: 'Colors',
           path: '/ui/colors',
-          icon: 'palette'
+          icon: 'droplet',
         },
         {
           type: 'basic',
           label: 'Icons',
           path: '/ui/icons',
-          icon: 'emoji_symbols'
-        }
-      ]
+          icon: 'feather',
+        },
+      ],
     },
     {
-      type: 'spacer'
+      type: 'spacer',
     },
     {
       type: 'aside',
       label: 'Documentation',
       path: '/docs',
-      icon: 'description'
-    }
+      icon: 'file-text',
+    },
   ]);
 
-  // Expose the navigation items as a readonly signal
   readonly navigationItems = this._navigationItems.asReadonly();
 }

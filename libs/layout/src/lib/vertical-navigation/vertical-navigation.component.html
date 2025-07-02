@@ -1,21 +1,21 @@
-<aside 
-  class="w-64 shrink-0 border-r bg-white h-full overflow-y-auto fixed md:static top-16 bottom-0 left-0 z-20 transition-transform duration-300 ease-in-out md:translate-x-0"
-  [class.translate-x-0]="mobileMenuService.isMobileMenuOpen()"
+<aside
   [class.-translate-x-full]="!mobileMenuService.isMobileMenuOpen()"
+  [class.translate-x-0]="mobileMenuService.isMobileMenuOpen()"
+  class="w-64 shrink-0 border-r bg-white h-screen overflow-y-auto fixed md:static top-0 md:top-16 bottom-0 left-0 z-20 transition-transform duration-300 ease-in-out md:translate-x-0"
 >
   <div class="py-4">
     <!-- Navigation items -->
-    @for (item of navigationService.navigationItems(); track trackByFn) {
+    @for (item of navigationService.navigationItems(); track $index) {
       <!-- Basic navigation item -->
       @if (item.type === 'basic' && item.path) {
-        <a 
-          [routerLink]="item.path" 
+        <a
+          [routerLink]="item.path"
           class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
           (click)="mobileMenuService.closeMobileMenu()"
           (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
           @if (item.icon) {
-            <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>
+            <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3"></mat-icon>
           }
           <span>{{ item.label }}</span>
         </a>
@@ -28,16 +28,16 @@
             {{ item.label }}
           </div>
           @if (item.children && item.children.length > 0) {
-            @for (child of item.children; track trackByFn) {
+            @for (child of item.children; track $index) {
               @if (child.type === 'basic' && child.path) {
-                <a 
-                  [routerLink]="child.path" 
+                <a
+                  [routerLink]="child.path"
                   class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 pl-6"
                   (click)="mobileMenuService.closeMobileMenu()"
                   (keydown.enter)="mobileMenuService.closeMobileMenu()"
                 >
                   @if (child.icon) {
-                    <span class="material-symbols-outlined mr-3">{{ child.icon }}</span>
+                    <mat-icon svgIcon="feather:{{ child.icon }}" class="mr-3"></mat-icon>
                   }
                   <span>{{ child.label }}</span>
                 </a>
@@ -50,34 +50,35 @@
       <!-- Collapsible navigation item -->
       @if (item.type === 'collapsible' && item.label) {
         <div>
-          <button 
+          <button
             (click)="toggleExpanded(item.label)"
             (keydown.enter)="toggleExpanded(item.label)"
             class="flex items-center justify-between w-full px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
           >
             <div class="flex items-center">
               @if (item.icon) {
-                <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>
+                <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3"></mat-icon>
               }
               <span>{{ item.label }}</span>
             </div>
-            <span class="material-symbols-outlined transition-transform" 
-                  [class.rotate-180]="isExpanded()(item.label)">
-              expand_more
-            </span>
+            <mat-icon
+              svgIcon="feather:chevron-down"
+              class="transition-transform"
+              [class.rotate-180]="isExpanded()(item.label)">
+            </mat-icon>
           </button>
           @if (isExpanded()(item.label) && item.children && item.children.length > 0) {
             <div class="pl-6 bg-gray-50">
-              @for (child of item.children; track trackByFn) {
+              @for (child of item.children; track $index) {
                 @if (child.type === 'basic' && child.path) {
-                  <a 
-                    [routerLink]="child.path" 
+                  <a
+                    [routerLink]="child.path"
                     class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
                     (click)="mobileMenuService.closeMobileMenu()"
                     (keydown.enter)="mobileMenuService.closeMobileMenu()"
                   >
                     @if (child.icon) {
-                      <span class="material-symbols-outlined mr-3">{{ child.icon }}</span>
+                      <mat-icon svgIcon="feather:{{ child.icon }}" class="mr-3"></mat-icon>
                     }
                     <span>{{ child.label }}</span>
                   </a>
@@ -100,14 +101,14 @@
 
       <!-- Aside navigation item -->
       @if (item.type === 'aside' && item.path) {
-        <a 
-          [routerLink]="item.path" 
+        <a
+          [routerLink]="item.path"
           class="flex items-center px-4 py-2 mt-4 text-white bg-blue-600 hover:bg-blue-700 rounded-md mx-4"
           (click)="mobileMenuService.closeMobileMenu()"
           (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
           @if (item.icon) {
-            <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>
+            <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3"></mat-icon>
           }
           <span>{{ item.label }}</span>
         </a>

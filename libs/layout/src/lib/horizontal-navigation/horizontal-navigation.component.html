@@ -4,16 +4,15 @@
     <div class="text-xl font-bold text-blue-600">App Logo</div>
   </div>
 
-  <!-- Navigation items -->
   <nav class="hidden md:flex items-center space-x-4">
-    @for (item of navigationService.navigationItems(); track trackByFn) {
+    @for (item of navigationService.navigationItems(); track $index) {
       @if (item.type === 'basic' && item.path) {
-        <a 
-          [routerLink]="item.path" 
+        <a
+          [routerLink]="item.path"
           class="px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-md transition-colors"
         >
           @if (item.icon) {
-            <span class="material-symbols-outlined mr-1 align-middle">{{ item.icon }}</span>
+            <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-1 align-middle"></mat-icon>
           }
           {{ item.label }}
         </a>
@@ -24,17 +23,17 @@
   <!-- User menu and mobile menu button -->
   <div class="flex items-center space-x-2">
     <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
-      <span class="material-symbols-outlined">notifications</span>
+      <mat-icon svgIcon="feather:bell"></mat-icon>
     </button>
     <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
-      <span class="material-symbols-outlined">account_circle</span>
+      <mat-icon svgIcon="feather:user"></mat-icon>
     </button>
-    <button 
-      (click)="mobileMenuService.toggleMobileMenu()" 
-      class="md:hidden p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full"
+    <button
+      (click)="mobileMenuService.toggleMobileMenu()"
       [class.bg-gray-100]="mobileMenuService.isMobileMenuOpen()"
+      class="md:hidden p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full"
     >
-      <span class="material-symbols-outlined">{{ mobileMenuService.isMobileMenuOpen() ? 'close' : 'menu' }}</span>
+      <mat-icon [svgIcon]="mobileMenuService.isMobileMenuOpen() ? 'feather:x' : 'feather:menu'"></mat-icon>
     </button>
   </div>
 </header>
