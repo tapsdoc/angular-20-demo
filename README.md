@@ -66,6 +66,12 @@ Nx Console is an editor extension that enriches your developer experience. It le
 
 [Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 
+## Commit Convention
+
+This project follows the [Conventional Commits](https://www.conventionalcommits.org/) specification for commit messages. This helps maintain a clear and standardized commit history.
+
+For more details, please see the [COMMIT_CONVENTION.md](./COMMIT_CONVENTION.md) file.
+
 ## Useful links
 
 Learn more:
