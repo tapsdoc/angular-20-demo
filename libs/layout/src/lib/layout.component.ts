@@ -3,11 +3,10 @@ import { VerticalNavigationComponent } from './vertical-navigation/vertical-navi
 import { HorizontalNavigationComponent } from './horizontal-navigation/horizontal-navigation.component';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './footer/footer.component';
-import { LayoutNavigationService } from './layout.navigation';
 import { LayoutMobileMenuService } from './layout.mobile-menu.service';
 
 @Component({
-  selector: 'lib-layout',
+  selector: 'app-layout',
   imports: [
     VerticalNavigationComponent,
     HorizontalNavigationComponent,
@@ -19,9 +18,5 @@ import { LayoutMobileMenuService } from './layout.mobile-menu.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LayoutComponent {
-  // Inject the navigation service
-  protected readonly navigationService = inject(LayoutNavigationService);
-
-  // Inject the mobile menu service
   protected readonly mobileMenuService = inject(LayoutMobileMenuService);
 }
