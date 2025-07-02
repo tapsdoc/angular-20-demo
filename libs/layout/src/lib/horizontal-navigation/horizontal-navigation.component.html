@@ -1,0 +1,40 @@
+<header class="flex items-center justify-between h-16 px-4 bg-white border-b shadow-sm">
+  <!-- Logo and brand -->
+  <div class="flex items-center">
+    <div class="text-xl font-bold text-blue-600">App Logo</div>
+  </div>
+
+  <!-- Navigation items -->
+  <nav class="hidden md:flex items-center space-x-4">
+    @for (item of navigationService.navigationItems(); track trackByFn) {
+      @if (item.type === 'basic' && item.path) {
+        <a 
+          [routerLink]="item.path" 
+          class="px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-md transition-colors"
+        >
+          @if (item.icon) {
+            <span class="material-symbols-outlined mr-1 align-middle">{{ item.icon }}</span>
+          }
+          {{ item.label }}
+        </a>
+      }
+    }
+  </nav>
+
+  <!-- User menu and mobile menu button -->
+  <div class="flex items-center space-x-2">
+    <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+    <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
+      <span class="material-symbols-outlined">account_circle</span>
+    </button>
+    <button 
+      (click)="mobileMenuService.toggleMobileMenu()" 
+      class="md:hidden p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full"
+      [class.bg-gray-100]="mobileMenuService.isMobileMenuOpen()"
+    >
+      <span class="material-symbols-outlined">{{ mobileMenuService.isMobileMenuOpen() ? 'close' : 'menu' }}</span>
+    </button>
+  </div>
+</header>
