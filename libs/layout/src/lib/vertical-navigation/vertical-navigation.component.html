@@ -12,6 +12,7 @@
           [routerLink]="item.path" 
           class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
           (click)="mobileMenuService.closeMobileMenu()"
+          (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
           @if (item.icon) {
             <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>
@@ -33,6 +34,7 @@
                   [routerLink]="child.path" 
                   class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 pl-6"
                   (click)="mobileMenuService.closeMobileMenu()"
+                  (keydown.enter)="mobileMenuService.closeMobileMenu()"
                 >
                   @if (child.icon) {
                     <span class="material-symbols-outlined mr-3">{{ child.icon }}</span>
@@ -49,7 +51,8 @@
       @if (item.type === 'collapsible' && item.label) {
         <div>
           <button 
-            (click)="toggleExpanded(item.label)" 
+            (click)="toggleExpanded(item.label)"
+            (keydown.enter)="toggleExpanded(item.label)"
             class="flex items-center justify-between w-full px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
           >
             <div class="flex items-center">
@@ -71,6 +74,7 @@
                     [routerLink]="child.path" 
                     class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
                     (click)="mobileMenuService.closeMobileMenu()"
+                    (keydown.enter)="mobileMenuService.closeMobileMenu()"
                   >
                     @if (child.icon) {
                       <span class="material-symbols-outlined mr-3">{{ child.icon }}</span>
@@ -100,6 +104,7 @@
           [routerLink]="item.path" 
           class="flex items-center px-4 py-2 mt-4 text-white bg-blue-600 hover:bg-blue-700 rounded-md mx-4"
           (click)="mobileMenuService.closeMobileMenu()"
+          (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
           @if (item.icon) {
             <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>

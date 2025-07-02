@@ -11,6 +11,8 @@
       <div 
         class="fixed inset-0 bg-black bg-opacity-50 z-10 md:hidden"
         (click)="mobileMenuService.closeMobileMenu()"
+        (keydown.enter)="mobileMenuService.closeMobileMenu()"
+        tabindex="0"
       ></div>
     }
     <app-vertical-navigation />
