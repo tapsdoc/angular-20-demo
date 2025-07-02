@@ -20,11 +20,11 @@ interface Feather {
    * Object containing all available icons
    */
   icons: FeatherIcons;
-  
+
   /**
    * Replaces all elements with the data-feather attribute with SVG
    */
-  replace(options?: Record<string, any>): void;
+  replace(options?: Record<string, unknown>): void;
 }
 
 declare const feather: Feather;

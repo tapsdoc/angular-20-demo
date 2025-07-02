@@ -15,6 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@app/core/types": ["libs/core/types/src/index.ts"],
       "@app/layout": ["libs/layout/src/index.ts"]
     }
   },
