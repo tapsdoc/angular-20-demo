@@ -1,6 +1,7 @@
 import {
   ApplicationConfig,
   ErrorHandler,
+  importProvidersFrom,
   inject,
   Injector,
   provideAppInitializer,
@@ -20,6 +21,10 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
 import { SplashScreenService } from '@app/layout';
+import { MAT_DATE_FORMATS } from '@angular/material/core';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 
 // Factory function to initialize Feather icons
 function initializeFeatherIcons(injector: Injector): () => Promise<void> {
@@ -27,8 +32,6 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
     return new Promise<void>(resolve => {
       const registry = injector.get(MatIconRegistry);
       const domSanitizer = injector.get(DomSanitizer);
-
-      // Function to register icons
       const registerIcons = () => {
         const windowWithFeather = window as unknown as {
           feather?: { icons: Record<string, { toSvg(): string }> };
@@ -36,8 +39,6 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
 
         if (windowWithFeather.feather && windowWithFeather.feather.icons) {
           const feather = windowWithFeather.feather;
-
-          // Register each Feather icon as an SVG icon in the 'feather' namespace
           Object.keys(feather.icons).forEach(iconName => {
             try {
               const svg = feather.icons[iconName].toSvg();
@@ -54,11 +55,9 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
           console.log('Feather icons registered successfully');
           resolve();
         } else {
-          // Retry after a short delay if the feather is not yet available
           setTimeout(registerIcons, 100);
         }
       };
-
       registerIcons();
     });
   };
@@ -67,6 +66,7 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
+    provideAnimationsAsync(),
     provideHttpClient(),
     provideRouter(
       [
@@ -80,11 +80,32 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withComponentInputBinding(),
     ),
+    importProvidersFrom(MatDialogModule),
     provideEnvironmentInitializer(() => inject(SplashScreenService)),
     provideAppInitializer(() => {
       const injector = inject(Injector);
       return initializeFeatherIcons(injector)();
     }),
+    {
+      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
+      useValue: {
+        appearance: 'fill',
+      },
+    },
+    {
+      provide: MAT_DATE_FORMATS,
+      useValue: {
+        parse: { dateInput: 'dd/MM/yyyy', timeInput: 'HH:mm' },
+        display: {
+          dateInput: 'dd/MM/yyyy',
+          monthYearLabel: 'MM yyyy',
+          dateA11yLabel: 'dd/MM/yyyy',
+          monthYearA11yLabel: 'MMMM yyyy',
+          timeInput: 'HH:mm',
+          timeOptionLabel: 'HH:mm',
+        },
+      },
+    },
     {
       provide: MatIconRegistry,
       useFactory: (injector: Injector): MatIconRegistry => {
