@@ -42,6 +42,7 @@
       "unitTestRunner": "vitest"
     },
     "@nx/angular:component": {
+      "style": "scss",
       "type": "component"
     },
     "@schematics/angular:component": {
@@ -94,6 +95,10 @@
     },
     "@schematics/angular:resolver": {
       "typeSeparator": "."
+    },
+    "@nx/angular:library": {
+      "linter": "eslint",
+      "unitTestRunner": "vitest"
     }
   },
   "defaultProject": "angular-19"

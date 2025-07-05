@@ -15,7 +15,20 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@app/components/change-detection": ["libs/components/change-detection/src/index.ts"],
+      "@app/core/directives": ["libs/core/directives/src/index.ts"],
       "@app/core/types": ["libs/core/types/src/index.ts"],
+      "@app/core/utils": ["libs/core/utils/src/index.ts"],
+      "@app/dependency-injection/dependency-providers": [
+        "libs/dependency-injection/dependency-providers/src/index.ts"
+      ],
+      "@app/dependency-injection/injection-tokens": [
+        "libs/dependency-injection/injection-tokens/src/index.ts"
+      ],
+      "@app/dependency-injection/resolution-modifiers": [
+        "libs/dependency-injection/resolution-modifiers/src/index.ts"
+      ],
+      "@app/forms/reactive-forms": ["libs/forms/reactive-forms/src/index.ts"],
       "@app/layout": ["libs/layout/src/index.ts"]
     }
   },
