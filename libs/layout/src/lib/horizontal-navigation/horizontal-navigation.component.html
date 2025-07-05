@@ -1,37 +1,59 @@
-<header class="flex items-center justify-between h-16 px-4 bg-white border-b shadow-sm">
+<header class="flex items-center justify-between h-16 px-4 border-b bg-background shadow-lg">
   <!-- Logo and brand -->
   <div class="flex items-center">
-    <div class="text-xl font-bold text-blue-600">App Logo</div>
+    <div class="text-xl font-bold text-primary">Angular</div>
   </div>
-
-  <nav class="hidden md:flex items-center space-x-4">
-    @for (item of navigationService.navigationItems(); track $index) {
-      @if (item.type === 'basic' && item.path) {
-        <a
-          [routerLink]="item.path"
-          class="px-3 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-md transition-colors"
-        >
-          @if (item.icon) {
-            <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-1 align-middle"></mat-icon>
-          }
-          {{ item.label }}
-        </a>
-      }
-    }
-  </nav>
 
   <!-- User menu and mobile menu button -->
   <div class="flex items-center space-x-2">
-    <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
+    <button
+      [matMenuTriggerFor]="themeMenu"
+      [matTooltip]="getTooltipText()"
+      class="text-gray-700 hover:text-primary"
+      mat-icon-button
+    >
+      <mat-icon svgIcon="feather:{{ getThemeIcon() }}"></mat-icon>
+    </button>
+    <mat-menu #themeMenu="matMenu">
+      <button
+        (click)="setTheme('light')"
+        [class.active]="themeService.themeMode() === 'light'"
+        mat-menu-item
+      >
+        <mat-icon svgIcon="feather:sun"></mat-icon>
+        <span>Light</span>
+      </button>
+
+      <button
+        (click)="setTheme('dark')"
+        [class.active]="themeService.themeMode() === 'dark'"
+        mat-menu-item
+      >
+        <mat-icon svgIcon="feather:moon"></mat-icon>
+        <span>Dark</span>
+      </button>
+
+      <button
+        (click)="setTheme('system')"
+        [class.active]="themeService.themeMode() === 'system'"
+        mat-menu-item
+      >
+        <mat-icon svgIcon="feather:settings"></mat-icon>
+        <span>System</span>
+      </button>
+    </mat-menu>
+
+    <button class="text-outline hover:text-primary" mat-icon-button>
       <mat-icon svgIcon="feather:bell"></mat-icon>
     </button>
-    <button class="p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full">
+    <button class="text-outline hover:text-primary" mat-icon-button>
       <mat-icon svgIcon="feather:user"></mat-icon>
     </button>
     <button
       (click)="mobileMenuService.toggleMobileMenu()"
       [class.bg-gray-100]="mobileMenuService.isMobileMenuOpen()"
-      class="md:hidden p-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-full"
+      class="md:!hidden text-outline hover:text-primary"
+      mat-icon-button
     >
       <mat-icon [svgIcon]="mobileMenuService.isMobileMenuOpen() ? 'feather:x' : 'feather:menu'"></mat-icon>
     </button>
