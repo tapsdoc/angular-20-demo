@@ -14,64 +14,60 @@ export class LayoutNavigationService {
     },
     {
       type: 'group',
-      label: 'Applications',
+      label: 'Components',
       children: [
         {
           type: 'basic',
-          label: 'Calendar',
-          path: '/apps/calendar',
-          icon: 'calendar',
-        },
-        {
-          type: 'basic',
-          label: 'Contacts',
-          path: '/apps/contacts',
-          icon: 'users',
-        },
-        {
-          type: 'basic',
-          label: 'Email',
-          path: '/apps/email',
-          icon: 'mail',
+          label: 'Change Detection',
+          path: '/components/change-detection',
         },
       ],
     },
     {
-      type: 'divider',
+      type: 'collapsible',
+      label: 'Dependency Injection',
+      children: [
+        {
+          type: 'basic',
+          label: 'Resolution Modifiers',
+          path: '/dependency-injection/resolution-modifiers',
+        },
+        {
+          type: 'basic',
+          label: 'Dependency Providers',
+          path: '/dependency-injection/dependency-providers',
+        },
+        {
+          type: 'basic',
+          label: 'Injection Tokens',
+          path: '/dependency-injection/injection-tokens',
+        },
+      ],
     },
     {
       type: 'collapsible',
-      label: 'User Interface',
+      label: 'Forms',
       icon: 'globe',
       children: [
         {
           type: 'basic',
-          label: 'Typography',
-          path: '/ui/typography',
+          label: 'Reactive Forms',
+          path: '/forms/reactive',
           icon: 'type',
         },
         {
           type: 'basic',
-          label: 'Colors',
-          path: '/ui/colors',
+          label: 'Template Driven Forms',
+          path: '/forms/template-driven',
           icon: 'droplet',
         },
         {
           type: 'basic',
-          label: 'Icons',
-          path: '/ui/icons',
+          label: 'Dynamic Forms',
+          path: '/forms/dynamic',
           icon: 'feather',
         },
       ],
-    },
-    {
-      type: 'spacer',
-    },
-    {
-      type: 'aside',
-      label: 'Documentation',
-      path: '/docs',
-      icon: 'file-text',
     },
   ]);
 
