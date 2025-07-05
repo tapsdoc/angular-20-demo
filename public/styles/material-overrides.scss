@@ -1,0 +1,46 @@
+@use "@angular/material" as mat;
+
+/* -------------------------------------------------------------------------- */
+/*  @ Font smoothing
+/* -------------------------------------------------------------------------- */
+*[class*='mat-'],
+*[class*='mat-mdc-'] {
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+
+  * {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  @ Buttons
+/* -------------------------------------------------------------------------- */
+
+
+/* -------------------------------------------------------------------------- */
+/*  @ Menu
+/* -------------------------------------------------------------------------- */
+.mat-mdc-menu-panel {
+  min-width: 144px !important;
+  background-color: var(--mat-sys-background) !important;
+
+  .mat-mdc-menu-content {
+    .mat-mdc-menu-item {
+      .mat-mdc-menu-item-text {
+        @apply flex items-center pr-4;
+      }
+
+      .mat-icon-no-color {
+        --tw-text-opacity: 1;
+        color: rgba(var(--mat-sys-background), var(--tw-text-opacity)) !important;
+      }
+    }
+
+    /* Divider within mat-menu */
+    mat-divider {
+      margin: 8px 0;
+    }
+  }
+}
