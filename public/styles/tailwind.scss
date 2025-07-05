@@ -16,32 +16,29 @@
 
     /* Remove the focus ring */
     &:focus {
-      outline: none !important;
+      @apply outline-none;
     }
   }
 
   /* Style scrollbars on platforms other than MacOS and iOS */
   body:not(.os-mac) {
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      @apply w-1.5 h-1.5;
       background-color: rgba(0, 0, 0, 0);
     }
 
     ::-webkit-scrollbar:hover {
-      width: 8px;
-      height: 8px;
+      @apply w-1.5 h-1.5;
       background-color: rgba(0, 0, 0, 0.06);
     }
 
     ::-webkit-scrollbar-thumb {
-      border: 2px solid transparent;
-      border-radius: 20px;
+      @apply border-2 border-transparent rounded-full;
       box-shadow: inset 0 0 0 20px rgba(0, 0, 0, 0.24);
     }
 
     ::-webkit-scrollbar-thumb:active {
-      border-radius: 20px;
+      @apply rounded-full;
       box-shadow: inset 0 0 0 20px rgba(0, 0, 0, 0.37);
     }
 
@@ -68,21 +65,13 @@
   @media print {
     /* Make the base font size smaller for print so everything is scaled nicely */
     html {
-      font-size: 12px !important;
+      @apply text-xs;
     }
 
     body,
     .dark,
     .light {
-      background: none !important;
+      @apply bg-none;
     }
   }
 }
-
-/* This injects Tailwind's component classes and any component classes registered by plugins. */
-@tailwind components;
-
-/* ----------------------------------------------------------------------------------------------------- */
-/*  @ Main Tailwind file for injecting utilities.
-/* ----------------------------------------------------------------------------------------------------- */
-@tailwind utilities;
