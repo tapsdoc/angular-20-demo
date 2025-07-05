@@ -4,6 +4,7 @@ import {
   inject,
   Injector,
   provideAppInitializer,
+  provideEnvironmentInitializer,
   provideZoneChangeDetection,
 } from '@angular/core';
 import {
@@ -18,6 +19,7 @@ import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
+import { SplashScreenService } from '@app/layout';
 
 // Factory function to initialize Feather icons
 function initializeFeatherIcons(injector: Injector): () => Promise<void> {
@@ -78,6 +80,7 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withComponentInputBinding(),
     ),
+    provideEnvironmentInitializer(() => inject(SplashScreenService)),
     provideAppInitializer(() => {
       const injector = inject(Injector);
       return initializeFeatherIcons(injector)();

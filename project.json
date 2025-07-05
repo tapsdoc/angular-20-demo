@@ -28,8 +28,7 @@
           }
         ],
         "styles": [
-          "./src/styles.scss",
-          "./src/styles/perfect-scrollbar.scss"
+          "public/styles/main.scss"
         ],
         "scripts": []
       },
