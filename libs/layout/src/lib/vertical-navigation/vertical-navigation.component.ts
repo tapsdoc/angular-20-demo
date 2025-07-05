@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { LayoutNavigationService } from '../layout.navigation';
 import { LayoutMobileMenuService } from '../layout.mobile-menu.service';
 import { MatIcon } from '@angular/material/icon';
+import { MatAnchor } from '@angular/material/button';
 
 @Component({
   selector: 'app-vertical-navigation',
-  imports: [RouterLink, MatIcon],
+  imports: [RouterLink, MatIcon, MatAnchor],
   templateUrl: './vertical-navigation.component.html',
   styleUrl: './vertical-navigation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

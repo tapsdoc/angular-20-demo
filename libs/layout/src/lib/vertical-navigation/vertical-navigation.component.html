@@ -1,7 +1,7 @@
 <aside
   [class.-translate-x-full]="!mobileMenuService.isMobileMenuOpen()"
   [class.translate-x-0]="mobileMenuService.isMobileMenuOpen()"
-  class="w-64 shrink-0 border-r bg-white h-screen overflow-y-auto fixed md:static top-0 md:top-16 bottom-0 left-0 z-20 transition-transform duration-300 ease-in-out md:translate-x-0"
+  class="w-64 shrink-0 border-r h-screen overflow-y-auto shadow-sm fixed md:static top-0 md:top-16 bottom-0 left-0 z-20 transition-transform duration-300 ease-in-out md:translate-x-0 bg-background"
 >
   <div class="py-4">
     <!-- Navigation items -->
@@ -10,7 +10,7 @@
       @if (item.type === 'basic' && item.path) {
         <a
           [routerLink]="item.path"
-          class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+          class="flex items-center px-4 py-2 text-on-surface hover:text-primary"
           (click)="mobileMenuService.closeMobileMenu()"
           (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
@@ -32,7 +32,7 @@
               @if (child.type === 'basic' && child.path) {
                 <a
                   [routerLink]="child.path"
-                  class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100 pl-6"
+                  class="flex items-center px-4 py-2 text-on-surface hover:text-primary pl-6"
                   (click)="mobileMenuService.closeMobileMenu()"
                   (keydown.enter)="mobileMenuService.closeMobileMenu()"
                 >
@@ -49,11 +49,11 @@
 
       <!-- Collapsible navigation item -->
       @if (item.type === 'collapsible' && item.label) {
-        <div>
+        <div [class.bg-primary-container]="isExpanded()(item.label)">
           <button
             (click)="toggleExpanded(item.label)"
             (keydown.enter)="toggleExpanded(item.label)"
-            class="flex items-center justify-between w-full px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+            class="flex items-center justify-between w-full px-4 py-2 text-gray-500 hover:text-primary"
           >
             <div class="flex items-center">
               @if (item.icon) {
@@ -68,12 +68,12 @@
             </mat-icon>
           </button>
           @if (isExpanded()(item.label) && item.children && item.children.length > 0) {
-            <div class="pl-6 bg-gray-50">
+            <div class="pl-6 rounded-md">
               @for (child of item.children; track $index) {
                 @if (child.type === 'basic' && child.path) {
                   <a
                     [routerLink]="child.path"
-                    class="flex items-center px-4 py-2 text-gray-700 hover:text-blue-600 hover:bg-gray-100"
+                    class="flex items-center px-4 py-2 text-on-surface hover:text-primary"
                     (click)="mobileMenuService.closeMobileMenu()"
                     (keydown.enter)="mobileMenuService.closeMobileMenu()"
                   >
@@ -91,7 +91,7 @@
 
       <!-- Divider -->
       @if (item.type === 'divider') {
-        <hr class="my-4 border-gray-200">
+        <hr class="my-4 border">
       }
 
       <!-- Spacer -->
@@ -103,7 +103,8 @@
       @if (item.type === 'aside' && item.path) {
         <a
           [routerLink]="item.path"
-          class="flex items-center px-4 py-2 mt-4 text-white bg-blue-600 hover:bg-blue-700 rounded-md mx-4"
+          mat-flat-button
+          class="!bg-primary"
           (click)="mobileMenuService.closeMobileMenu()"
           (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >
