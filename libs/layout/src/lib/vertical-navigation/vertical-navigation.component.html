@@ -103,8 +103,8 @@
       @if (item.type === 'aside' && item.path) {
         <a
           [routerLink]="item.path"
-          mat-flat-button
-          class="!bg-primary"
+          matButton="filled"
+          class="bg-tertiary"
           (click)="mobileMenuService.closeMobileMenu()"
           (keydown.enter)="mobileMenuService.closeMobileMenu()"
         >

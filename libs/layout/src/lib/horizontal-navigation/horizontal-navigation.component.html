@@ -1,7 +1,7 @@
 <header class="flex items-center justify-between h-16 px-4 border-b bg-background shadow-lg">
   <!-- Logo and brand -->
   <div class="flex items-center">
-    <div class="text-xl font-bold text-primary">Angular</div>
+    <h1 class="font-bold text-primary">Angular</h1>
   </div>
 
   <!-- User menu and mobile menu button -->
@@ -9,15 +9,15 @@
     <button
       [matMenuTriggerFor]="themeMenu"
       [matTooltip]="getTooltipText()"
-      class="text-gray-700 hover:text-primary"
-      mat-icon-button
+      class="text-on-surface hover:text-primary"
+      matIconButton
     >
       <mat-icon svgIcon="feather:{{ getThemeIcon() }}"></mat-icon>
     </button>
     <mat-menu #themeMenu="matMenu">
       <button
         (click)="setTheme('light')"
-        [class.active]="themeService.themeMode() === 'light'"
+        [class.text-primary]="themeService.themeMode() === 'light'"
         mat-menu-item
       >
         <mat-icon svgIcon="feather:sun"></mat-icon>
@@ -26,7 +26,7 @@
 
       <button
         (click)="setTheme('dark')"
-        [class.active]="themeService.themeMode() === 'dark'"
+        [class.text-primary]="themeService.themeMode() === 'dark'"
         mat-menu-item
       >
         <mat-icon svgIcon="feather:moon"></mat-icon>
@@ -35,7 +35,7 @@
 
       <button
         (click)="setTheme('system')"
-        [class.active]="themeService.themeMode() === 'system'"
+        [class.text-primary]="themeService.themeMode() === 'system'"
         mat-menu-item
       >
         <mat-icon svgIcon="feather:settings"></mat-icon>
@@ -43,17 +43,17 @@
       </button>
     </mat-menu>
 
-    <button class="text-outline hover:text-primary" mat-icon-button>
+    <button class="text-on-surface hover:text-primary" matIconButton>
       <mat-icon svgIcon="feather:bell"></mat-icon>
     </button>
-    <button class="text-outline hover:text-primary" mat-icon-button>
+    <button class="text-on-surface hover:text-primary" matIconButton>
       <mat-icon svgIcon="feather:user"></mat-icon>
     </button>
     <button
       (click)="mobileMenuService.toggleMobileMenu()"
       [class.bg-gray-100]="mobileMenuService.isMobileMenuOpen()"
-      class="md:!hidden text-outline hover:text-primary"
-      mat-icon-button
+      class="md:hidden text-on-surface hover:text-primary"
+      matIconButton
     >
       <mat-icon [svgIcon]="mobileMenuService.isMobileMenuOpen() ? 'feather:x' : 'feather:menu'"></mat-icon>
     </button>
