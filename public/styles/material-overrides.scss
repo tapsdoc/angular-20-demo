@@ -21,23 +21,23 @@
 /* -------------------------------------------------------------------------- */
 
 .mat-mdc-menu-panel {
-  @apply min-w-36 bg-background;
+  @apply min-w-36 bg-background border shadow-md transition-shadow #{!important};
 
   .mat-mdc-menu-content {
     .mat-mdc-menu-item {
       .mat-mdc-menu-item-text {
-        @apply flex items-center pr-4;
+        @apply flex items-center pr-4 #{!important};
       }
 
       .mat-icon-no-color {
-        @apply opacity-100;
+        @apply opacity-100 #{!important};
         color: rgba(var(--mat-sys-background), var(--tw-text-opacity));
       }
     }
 
     /* Divider within mat-menu */
     mat-divider {
-      @apply my-2;
+      @apply my-2 #{!important};
     }
   }
 }
