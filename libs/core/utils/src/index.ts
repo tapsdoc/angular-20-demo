@@ -1,1 +1,1 @@
-export * from './lib/utils.component';
+export * from './lib/title-strategy.service';
