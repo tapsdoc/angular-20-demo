@@ -1,0 +1,15 @@
+app-layout {
+  @apply flex flex-auto min-w-0 w-full max-w-full;
+
+  /* Base styles for individual layouts */
+  > * {
+    @apply relative flex flex-auto w-full;
+  }
+
+  /* Base styles for components that load as a route */
+  router-outlet {
+    + * {
+      @apply relative flex flex-auto w-full;
+    }
+  }
+}

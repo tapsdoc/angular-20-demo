@@ -9,4 +9,11 @@ export const FormsRoutes: Routes = [
     loadComponent: async () =>
       import('@app/forms/reactive-forms').then(m => m.ReactiveFormsComponent),
   },
+  {
+    path: 'dynamic',
+    title: 'Dynamic Forms',
+    data: { breadcrumb: 'Reactive Forms' },
+    loadComponent: async () =>
+      import('@app/forms/reactive-forms').then(m => m.ReactiveFormsComponent),
+  },
 ];
