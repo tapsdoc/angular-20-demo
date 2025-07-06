@@ -8,9 +8,8 @@ describe('HorizontalNavigationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HorizontalNavigationComponent]
-    })
-    .compileComponents();
+      imports: [HorizontalNavigationComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HorizontalNavigationComponent);
     component = fixture.componentInstance;

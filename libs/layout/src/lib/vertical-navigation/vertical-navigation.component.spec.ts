@@ -8,9 +8,8 @@ describe('VerticalNavigationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VerticalNavigationComponent]
-    })
-    .compileComponents();
+      imports: [VerticalNavigationComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(VerticalNavigationComponent);
     component = fixture.componentInstance;
