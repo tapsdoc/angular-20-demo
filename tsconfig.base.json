@@ -32,7 +32,8 @@
         "libs/dependency-injection/resolution-modifiers/src/index.ts"
       ],
       "@app/forms/reactive-forms": ["libs/forms/reactive-forms/src/index.ts"],
-      "@app/layout": ["libs/layout/src/index.ts"]
+      "@app/layout": ["libs/layout/src/index.ts"],
+      "@app/shared/ui/table": ["libs/shared/ui/table/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
