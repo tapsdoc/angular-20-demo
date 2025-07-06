@@ -1,0 +1,47 @@
+<div class="w-full overflow-x-auto">
+  <div class="relative my-4">
+    <table [dataSource]="dataSource()" class="w-full bg-transparent" mat-table>
+      <caption [innerText]="caption()" class="sr-only"></caption>
+      @for (col of columnDefs(); track col) {
+        <ng-container [matColumnDef]="col.key">
+          <th *matHeaderCellDef mat-header-cell>{{ col.header }}</th>
+          <td *matCellDef="let row" mat-cell>
+            <ng-container *ngTemplateOutlet="col.template; context: { $implicit: row }"></ng-container>
+          </td>
+        </ng-container>
+      }
+
+      @if (pagination()) {
+        <ng-container matColumnDef="paginationFooter">
+          <td *matFooterCellDef class="border-0 px-0" mat-footer-cell [attr.colspan]="displayedColumns().length">
+            <mat-paginator
+              class="border-b bg-transparent sm:border-b-0 sm:border-t"
+              [length]="paginationTotal()"
+              [ngClass]="{ 'pointer-events-none': loading() }"
+              [pageSizeOptions]="[10, 25, 100]"
+              [showFirstLastButtons]="true"
+              (page)="page.emit($event)"
+            />
+          </td>
+        </ng-container>
+      }
+
+      <tr *matHeaderRowDef="displayedColumns()" mat-header-row></tr>
+      <tr *matRowDef="let row; columns: displayedColumns()" class="order-row h-13" mat-row></tr>
+      @if (pagination()) {
+        <tr *matFooterRowDef="['paginationFooter']" mat-footer-row></tr>
+      }
+      <tr *matNoDataRow>
+        <td [attr.colspan]="displayedColumns().length" class="mat-cell">
+          @if (!loading()) {
+            <div class="py-6 w-full flex justify-center items-center">No data found</div>
+          } @else {
+            <div class="flex justify-center items-center h-40">
+              <mat-spinner diameter="48" mode="indeterminate"></mat-spinner>
+            </div>
+          }
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
