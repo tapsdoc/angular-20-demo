@@ -17,7 +17,7 @@
             <mat-paginator
               class="border-b bg-transparent sm:border-b-0 sm:border-t"
               [length]="paginationTotal()"
-              [ngClass]="{ 'pointer-events-none': loading() }"
+              [class.pointer-events-none]="loading()"
               [pageSizeOptions]="[10, 25, 100]"
               [showFirstLastButtons]="true"
               (page)="page.emit($event)"
