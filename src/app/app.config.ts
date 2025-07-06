@@ -11,6 +11,7 @@ import {
 import {
   PreloadAllModules,
   provideRouter,
+  TitleStrategy,
   withComponentInputBinding,
   withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
@@ -25,6 +26,7 @@ import { MAT_DATE_FORMATS } from '@angular/material/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { TitleStrategyService } from '@app/core/utils';
 
 // Factory function to initialize Feather icons
 function initializeFeatherIcons(injector: Injector): () => Promise<void> {
@@ -117,5 +119,6 @@ export const appConfig: ApplicationConfig = {
       },
       deps: [Injector],
     },
+    { provide: TitleStrategy, useClass: TitleStrategyService },
   ],
 };
