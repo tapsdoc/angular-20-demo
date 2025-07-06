@@ -1,0 +1,48 @@
+<div
+  class="bg-card flex flex-col h-full overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-xl hover:bg-surface-container-high group">
+  <a [routerLink]="[product().id]" class="flex flex-col h-full">
+    <div class="relative pt-[100%] overflow-hidden">
+      @defer (on viewport) {
+        <img
+          [alt]="product().title"
+          [fill]="true"
+          [ngSrc]="product().image"
+          class="absolute inset-0 w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-110"
+        />
+      } @placeholder {
+        <div class="absolute inset-0 flex items-center justify-center">
+          <p class="text-sm text-gray-600 dark:text-gray-400">Loading image...</p>
+        </div>
+      }
+    </div>
+    <div class="flex flex-col flex-grow p-4">
+      <div class="flex items-center mb-2">
+        <mat-chip-set aria-label="Product category">
+          <mat-chip>
+            <span class="text-primary">{{ product().category | titlecase }}</span>
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+      <h4
+        [title]="product().title"
+        class="text-base font-medium mb-2 overflow-hidden whitespace-nowrap text-ellipsis"
+      >
+        {{ product().title }}
+      </h4>
+      <div class="flex items-center mb-2">
+        <div class="flex items-center">
+          <span class="text-yellow-500 mr-2 scale-150">★</span>
+          <span>{{ product().rating.rate }}</span>
+        </div>
+        <span class="text-xs text-gray-500 ml-2">({{ product().rating.count }})</span>
+      </div>
+      <div class="mt-auto pt-2">
+        <span
+          class="text-lg font-bold transition-all duration-300 group-hover:text-primary group-hover:scale-110 inline-block"
+        >
+          {{ product().price | currency }}
+        </span>
+      </div>
+    </div>
+  </a>
+</div>

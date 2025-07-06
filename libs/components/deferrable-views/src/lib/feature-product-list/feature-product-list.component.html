@@ -1,0 +1,36 @@
+<div class="absolute inset-0 flex min-w-0 flex-auto overflow-hidden">
+  <div class="flex flex-1 overflow-y-auto">
+    <div class="flex flex-col mx-auto w-full max-w-screen-lg p-4 sm:p-6">
+      <h2 class="text-center mb-6">Products</h2>
+      <div class="flex flex-col">
+        <div class="grid grid-cols-auto">
+          @defer (on viewport) {
+            @for (product of displayedProducts(); track product.id) {
+              <app-product [product]="product" />
+            } @empty {
+              <h3 class="text-center">No Products available</h3>
+            }
+          } @placeholder {
+            <div class="flex justify-center items-center w-full h-40">
+              <p>Loading products...</p>
+            </div>
+          } @loading {
+            <div class="flex justify-center items-center w-full h-40">
+              <p>Loading products...</p>
+            </div>
+          }
+        </div>
+        @if (totalProducts() > 0) {
+          <mat-paginator
+            (page)="onPageChange($event)"
+            [length]="totalProducts()"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            aria-label="Select page of products"
+            class="my-4 sm:my-6">
+          </mat-paginator>
+        }
+      </div>
+    </div>
+  </div>
+</div>

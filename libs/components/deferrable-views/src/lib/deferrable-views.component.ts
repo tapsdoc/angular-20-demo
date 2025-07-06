@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-feature-deferrable-views',
-  imports: [CommonModule],
+  selector: 'app-deferrable-views',
+  imports: [RouterOutlet],
   templateUrl: './deferrable-views.component.html',
-  styles: ``,
 })
 export class DeferrableViewsComponent {}
