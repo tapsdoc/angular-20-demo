@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   Component,
   computed,
   effect,
@@ -10,14 +11,15 @@ import {
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { TableColumnDef } from './table.types';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { NgClass, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'app-table',
-  imports: [MatProgressSpinner, MatTableModule, MatPaginator, NgClass, NgTemplateOutlet],
+  imports: [MatProgressSpinner, MatTableModule, MatPaginator, NgTemplateOutlet],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent<T> implements AfterViewInit {
   loading = input<boolean>(false);

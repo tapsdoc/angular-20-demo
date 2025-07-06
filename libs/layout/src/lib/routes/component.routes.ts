@@ -13,8 +13,28 @@ export const ComponentRoutes: Routes = [
     path: 'deferrable-views',
     title: 'Deferrable Views',
     data: { breadcrumb: 'Deferrable Views' },
-    loadComponent: async () =>
-      (await import('@app/components/deferrable-views')).DeferrableViewsComponent,
+    children: [
+      { path: '', redirectTo: 'products', pathMatch: 'full' },
+      {
+        path: 'products',
+        title: 'Products',
+        data: { breadcrumb: { skip: true } },
+        children: [
+          {
+            path: '',
+            data: { breadcrumb: 'Products' },
+            loadComponent: async () =>
+              (await import('@app/components/deferrable-views')).FeatureProductListComponent,
+          },
+          {
+            path: ':productId',
+            data: { breadcrumb: { label: 'Product', alias: 'product' } },
+            loadComponent: async () =>
+              (await import('@app/components/deferrable-views')).FeatureProductDetailComponent,
+          },
+        ],
+      },
+    ],
   },
   {
     path: 'content-projection',
