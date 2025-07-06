@@ -16,6 +16,9 @@
     "baseUrl": ".",
     "paths": {
       "@app/components/change-detection": ["libs/components/change-detection/src/index.ts"],
+      "@app/components/content-projection": ["libs/components/content-projection/src/index.ts"],
+      "@app/components/deferrable-views": ["libs/components/deferrable-views/src/index.ts"],
+      "@app/components/template-outlets": ["libs/components/template-outlets/src/index.ts"],
       "@app/core/directives": ["libs/core/directives/src/index.ts"],
       "@app/core/types": ["libs/core/types/src/index.ts"],
       "@app/core/utils": ["libs/core/utils/src/index.ts"],
