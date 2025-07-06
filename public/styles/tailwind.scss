@@ -75,3 +75,9 @@
     }
   }
 }
+
+@layer components {
+  .bg-card {
+    @apply bg-background shadow-lg rounded-lg transition-shadow border dark:border-0 dark:shadow-2xl;
+  }
+}

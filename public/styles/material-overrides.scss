@@ -16,12 +16,17 @@
 /*  @ Buttons
 /* -------------------------------------------------------------------------- */
 
+:root {
+  @include mat.button-overrides((
+  ))
+}
+
 /* -------------------------------------------------------------------------- */
 /*  @ Menu
 /* -------------------------------------------------------------------------- */
 
 .mat-mdc-menu-panel {
-  @apply min-w-36 bg-background border shadow-md transition-shadow #{!important};
+  @apply min-w-36 bg-background border dark:border-gray-800 shadow-md transition-shadow #{!important};
 
   .mat-mdc-menu-content {
     .mat-mdc-menu-item {
