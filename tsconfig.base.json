@@ -19,6 +19,7 @@
       "@app/components/content-projection": ["libs/components/content-projection/src/index.ts"],
       "@app/components/deferrable-views": ["libs/components/deferrable-views/src/index.ts"],
       "@app/components/template-outlets": ["libs/components/template-outlets/src/index.ts"],
+      "@app/core/api": ["libs/core/api/src/index.ts"],
       "@app/core/directives": ["libs/core/directives/src/index.ts"],
       "@app/core/types": ["libs/core/types/src/index.ts"],
       "@app/core/utils": ["libs/core/utils/src/index.ts"],
@@ -33,6 +34,7 @@
       ],
       "@app/forms/reactive-forms": ["libs/forms/reactive-forms/src/index.ts"],
       "@app/layout": ["libs/layout/src/index.ts"],
+      "@app/shared/ui/product": ["libs/shared/ui/product/src/index.ts"],
       "@app/shared/ui/table": ["libs/shared/ui/table/src/index.ts"]
     }
   },

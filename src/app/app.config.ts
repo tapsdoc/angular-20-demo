@@ -17,7 +17,7 @@ import {
   withInMemoryScrolling,
   withPreloading,
 } from '@angular/router';
-import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
@@ -27,6 +27,8 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { TitleStrategyService } from '@app/core/utils';
+import { environment } from '../environments/environment';
+import { API_URL, cacheInterceptor } from '@app/core/api';
 
 // Factory function to initialize Feather icons
 function initializeFeatherIcons(injector: Injector): () => Promise<void> {
@@ -69,7 +71,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAnimationsAsync(),
-    provideHttpClient(),
+    provideHttpClient(withInterceptors([cacheInterceptor])),
     provideRouter(
       [
         {
@@ -120,5 +122,6 @@ export const appConfig: ApplicationConfig = {
       deps: [Injector],
     },
     { provide: TitleStrategy, useClass: TitleStrategyService },
+    { provide: API_URL, useValue: environment['apiUrl'] },
   ],
 };
