@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-injection-tokens',
-  imports: [CommonModule],
+  imports: [],
   template: `<p>InjectionTokens works!</p>`,
   styles: ``,
 })

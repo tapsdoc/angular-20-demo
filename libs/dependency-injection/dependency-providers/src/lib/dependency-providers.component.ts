@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-feature-dependency-providers',
-  imports: [CommonModule],
+  selector: 'app-dependency-providers',
+  imports: [],
   templateUrl: './dependency-providers.component.html',
   styleUrl: './dependency-providers.component.scss',
 })

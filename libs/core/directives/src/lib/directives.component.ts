@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-directives',
-  imports: [CommonModule],
+  imports: [],
   template: `<p>Directives works!</p>`,
   styles: ``,
 })

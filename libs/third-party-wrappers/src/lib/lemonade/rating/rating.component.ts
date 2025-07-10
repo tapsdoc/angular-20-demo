@@ -1,20 +1,28 @@
-import { 
-  AfterViewInit, 
-  ChangeDetectionStrategy, 
-  Component, 
-  ElementRef, 
-  input, 
-  output, 
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  input,
+  output,
   signal,
-  viewChild
+  viewChild,
 } from '@angular/core';
 
 @Component({
   selector: 'app-rating',
   imports: [],
-  templateUrl: './rating.component.html',
+  template: `
+    <div
+      #ratingContainer
+      class="rating-container"
+      [attr.readonly]="readonly()"
+      [attr.aria-label]="'Rating: ' + value() + ' out of ' + maxStars() + ' stars'"
+      role="img"
+    ></div>
+  `,
   styleUrl: './rating.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RatingComponent implements AfterViewInit {
   /** The current rating value */
@@ -57,8 +65,12 @@ export class RatingComponent implements AfterViewInit {
     const starsContainer = document.createElement('div');
     starsContainer.className = 'rating-stars';
 
-    const filledColorVar = getComputedStyle(document.documentElement).getPropertyValue('--rating-filled-color');
-    const emptyColorVar = getComputedStyle(document.documentElement).getPropertyValue('--rating-empty-color');
+    const filledColorVar = getComputedStyle(document.documentElement).getPropertyValue(
+      '--rating-filled-color',
+    );
+    const emptyColorVar = getComputedStyle(document.documentElement).getPropertyValue(
+      '--rating-empty-color',
+    );
     const filledColor = filledColorVar ? filledColorVar.trim() : '#ffc107';
     const emptyColor = emptyColorVar ? emptyColorVar.trim() : '#e0e0e0';
 

@@ -4,7 +4,6 @@ import { HorizontalNavigationComponent } from './horizontal-navigation/horizonta
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './footer/footer.component';
 import { LayoutMobileMenuService } from './layout.mobile-menu.service';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-layout',
@@ -13,7 +12,6 @@ import { CommonModule } from '@angular/common';
     HorizontalNavigationComponent,
     RouterOutlet,
     FooterComponent,
-    CommonModule,
   ],
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.scss',
