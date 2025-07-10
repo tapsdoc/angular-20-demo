@@ -37,7 +37,6 @@ export function provideLemonade(config: Partial<LemonadeConfig> = {}): Environme
         };
 
         if (typeof windowWithLemonade.lemonade === 'undefined') {
-          console.warn('LemonadeJS not found. Loading dynamically...');
           loadLemonadeScript(injectedConfig.lemonadeScriptUrl)
             .then(() => loadRatingScript(injectedConfig.ratingScriptUrl))
             .then(() => {
