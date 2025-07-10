@@ -35,8 +35,12 @@
       </h4>
       <div class="mb-1 flex items-center">
         <div class="flex items-center">
-          <span class="mr-1 scale-125 text-yellow-500">★</span>
-          <span class="text-sm">{{ product().rating.rate }}</span>
+          <app-rating 
+            [value]="product().rating.rate" 
+            [maxStars]="5" 
+            [readonly]="true"
+          ></app-rating>
+          <span class="ml-1 text-sm">{{ product().rating.rate }}</span>
         </div>
         <span class="ml-1 text-xs text-gray-500">({{ product().rating.count }})</span>
       </div>
