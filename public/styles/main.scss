@@ -1,21 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
-@use "material-overrides";
-@use "theme" as theme;
-@use "tailwind";
+@use 'material-overrides';
+@use 'theme' as theme;
+@use 'tailwind';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 html {
   @apply bg-surface-container text-sm;
   color-scheme: light dark;
-  @include mat.theme((
-    color: (
-      primary: theme.$primary-palette,
-      tertiary: theme.$tertiary-palette,
-    ),
-    typography: Inter,
-    density: -2
-  ));
+  @include mat.theme(
+    (
+      color: (
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: Inter,
+      density: -2,
+    )
+  );
 }
 
 body.dark {

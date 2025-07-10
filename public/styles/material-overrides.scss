@@ -1,4 +1,4 @@
-@use "@angular/material" as mat;
+@use '@angular/material' as mat;
 
 /* -------------------------------------------------------------------------- */
 /*  @ Font smoothing
@@ -17,8 +17,7 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
-  @include mat.button-overrides((
-  ))
+  @include mat.button-overrides(());
 }
 
 /* -------------------------------------------------------------------------- */
@@ -26,7 +25,7 @@
 /* -------------------------------------------------------------------------- */
 
 .mat-mdc-menu-panel {
-  @apply min-w-36 bg-background border dark:border-gray-800 shadow-md transition-shadow #{!important};
+  @apply min-w-36 border bg-background shadow-md transition-shadow dark:border-gray-800 #{!important};
 
   .mat-mdc-menu-content {
     .mat-mdc-menu-item {

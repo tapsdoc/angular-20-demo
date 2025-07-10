@@ -23,17 +23,17 @@
   /* Style scrollbars on platforms other than MacOS and iOS */
   body:not(.os-mac) {
     ::-webkit-scrollbar {
-      @apply w-1.5 h-1.5;
+      @apply h-1.5 w-1.5;
       background-color: rgba(0, 0, 0, 0);
     }
 
     ::-webkit-scrollbar:hover {
-      @apply w-1.5 h-1.5;
+      @apply h-1.5 w-1.5;
       background-color: rgba(0, 0, 0, 0.06);
     }
 
     ::-webkit-scrollbar-thumb {
-      @apply border-2 border-transparent rounded-full;
+      @apply rounded-full border-2 border-transparent;
       box-shadow: inset 0 0 0 20px rgba(0, 0, 0, 0.24);
     }
 
@@ -69,6 +69,10 @@
     @apply text-xl font-bold;
   }
 
+  img {
+    @apply absolute inset-0 aspect-square h-auto max-w-full object-cover;
+  }
+
   /* Print styles */
   @media print {
     /* Make the base font size smaller for print so everything is scaled nicely */
@@ -86,7 +90,7 @@
 
 @layer components {
   .bg-card {
-    @apply bg-background shadow-lg rounded-lg transition-shadow border dark:border-0 dark:shadow-2xl;
+    @apply rounded-lg border bg-background shadow-lg transition-shadow dark:border-0 dark:shadow-2xl;
   }
 
   .grid-cols-auto {
