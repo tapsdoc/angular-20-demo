@@ -29,6 +29,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
 import { API_URL, cacheInterceptor } from '@app/core/api';
+import { provideLemonade } from '@app/third-party-wrappers';
 
 // Factory function to initialize Feather icons
 function initializeFeatherIcons(injector: Injector): () => Promise<void> {
@@ -55,8 +56,6 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
               console.error(`Error registering feather icon ${iconName}:`, error);
             }
           });
-
-          console.log('Feather icons registered successfully');
           resolve();
         } else {
           setTimeout(registerIcons, 100);
@@ -85,11 +84,12 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
     ),
     importProvidersFrom(MatDialogModule),
-    provideEnvironmentInitializer(() => inject(SplashScreenService)),
     provideAppInitializer(() => {
       const injector = inject(Injector);
       return initializeFeatherIcons(injector)();
     }),
+    provideEnvironmentInitializer(() => inject(SplashScreenService)),
+    provideLemonade({ includeMaterialIcons: true }),
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: {

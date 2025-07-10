@@ -15,6 +15,7 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@app/third-party-wrappers": ["libs/third-party-wrappers/src/index.ts"],
       "@app/components/change-detection": ["libs/components/change-detection/src/index.ts"],
       "@app/components/content-projection": ["libs/components/content-projection/src/index.ts"],
       "@app/components/deferrable-views": ["libs/components/deferrable-views/src/index.ts"],
