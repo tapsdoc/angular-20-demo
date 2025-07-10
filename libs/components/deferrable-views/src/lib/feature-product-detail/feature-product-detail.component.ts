@@ -4,8 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-feature-product-detail',
   imports: [],
   templateUrl: './feature-product-detail.component.html',
-  styles: ``
+  styles: ``,
 })
-export class FeatureProductDetailComponent {
-
-}
+export class FeatureProductDetailComponent {}

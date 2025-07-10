@@ -1,23 +1,37 @@
 <div class="absolute inset-0 flex min-w-0 flex-auto overflow-hidden">
   <div class="flex flex-1 overflow-y-auto">
-    <div class="flex flex-col mx-auto w-full max-w-screen-lg p-4 sm:p-6">
-      <h2 class="text-center mb-6">Products</h2>
-      <div class="flex flex-col">
-        <div class="grid grid-cols-auto">
-          @defer (on viewport) {
-            @for (product of displayedProducts(); track product.id) {
+    <div class="mx-auto flex w-full max-w-screen-lg flex-col p-2 sm:p-4 md:p-6">
+      <h2 class="my-4 text-center text-2xl sm:my-6 sm:text-3xl md:mb-8 md:text-4xl">Products</h2>
+      <div class="flex flex-col p-4">
+        <div class="grid-cols-auto grid">
+          @for (product of displayedProducts(); track product.id) {
+            @defer (on viewport) {
               <app-product [product]="product" />
-            } @empty {
-              <h3 class="text-center">No Products available</h3>
+            } @placeholder (minimum 500ms) {
+              <div class="bg-card group flex h-full transform flex-col overflow-hidden transition-all duration-300">
+                <div class="relative overflow-hidden h-48 w-full">
+                  <div
+                    class="absolute inset-0 flex items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-gray-700">
+                    <mat-icon class="w-10 h-10" svgIcon="feather:image"></mat-icon>
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                </div>
+                <div class="flex flex-grow flex-col p-3">
+                  <div class="mb-1 flex items-center">
+                    <div class="h-6 w-20 bg-gray-300 rounded animate-pulse dark:bg-gray-700"></div>
+                  </div>
+                  <div class="mb-1 h-4 w-full bg-gray-300 rounded animate-pulse dark:bg-gray-700"></div>
+                  <div class="mb-1 flex items-center">
+                    <div class="h-4 w-16 bg-gray-300 rounded animate-pulse dark:bg-gray-700"></div>
+                  </div>
+                  <div class="mt-auto pt-1">
+                    <div class="h-6 w-24 bg-gray-300 rounded animate-pulse dark:bg-gray-700"></div>
+                  </div>
+                </div>
+              </div>
             }
-          } @placeholder {
-            <div class="flex justify-center items-center w-full h-40">
-              <p>Loading products...</p>
-            </div>
-          } @loading {
-            <div class="flex justify-center items-center w-full h-40">
-              <p>Loading products...</p>
-            </div>
+          } @empty {
+            <h3 class="text-center">No Products available</h3>
           }
         </div>
         @if (totalProducts() > 0) {
@@ -27,7 +41,8 @@
             [pageIndex]="pageIndex()"
             [pageSize]="pageSize()"
             aria-label="Select page of products"
-            class="my-4 sm:my-6">
+            class="my-3 sm:my-4 md:my-6"
+          >
           </mat-paginator>
         }
       </div>

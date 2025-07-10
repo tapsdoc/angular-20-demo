@@ -12,10 +12,11 @@ import { Product } from '../deferrable-views.types';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ProductCardComponent } from '@app/shared/ui/product';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ProductCardComponent, MatPaginatorModule],
+  imports: [ProductCardComponent, MatPaginatorModule, MatIcon],
   templateUrl: './feature-product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
