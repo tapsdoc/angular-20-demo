@@ -23,7 +23,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
 import { SplashScreenService } from '@app/layout';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { TitleStrategyService } from '@app/core/utils';
@@ -69,7 +68,6 @@ function initializeFeatherIcons(injector: Injector): () => Promise<void> {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideAnimationsAsync(),
     provideHttpClient(withInterceptors([cacheInterceptor])),
     provideRouter(
       [
