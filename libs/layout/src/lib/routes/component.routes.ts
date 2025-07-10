@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const ComponentRoutes: Routes = [
-  { path: '', redirectTo: 'change-detection', pathMatch: 'full' },
+  { path: '', redirectTo: 'template-outlets', pathMatch: 'full' },
   {
     path: 'change-detection',
     title: 'Change Detection',
