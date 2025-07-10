@@ -1,7 +1,7 @@
 <aside
   [class.-translate-x-full]="!mobileMenuService.isMobileMenuOpen()"
   [class.translate-x-0]="mobileMenuService.isMobileMenuOpen()"
-  class="fixed bottom-0 left-0 top-0 z-20 h-screen w-64 shrink-0 overflow-y-auto border-r dark:dark:border-gray-700 bg-background shadow-sm transition-transform duration-300 ease-in-out md:static md:top-16 md:translate-x-0"
+  class="fixed bottom-0 left-0 top-0 z-20 h-screen w-64 shrink-0 overflow-y-auto border-r bg-background shadow-sm transition-transform duration-300 ease-in-out dark:dark:border-gray-700 md:static md:top-16 md:translate-x-0"
 >
   <div class="py-4">
     <!-- Navigation items -->
@@ -25,7 +25,7 @@
 
       <!-- Group navigation item -->
       @if (item.type === 'group' && item.label) {
-        <div class="my-4 pb-4 border-b dark:border-gray-700">
+        <div class="my-4 border-b pb-4 dark:border-gray-700">
           <div class="px-4 text-xs font-semibold uppercase tracking-wider text-secondary">
             {{ item.label }}
           </div>
@@ -67,7 +67,7 @@
             </div>
             <mat-icon
               svgIcon="feather:chevron-down"
-              class="transition-transform scale-75"
+              class="scale-75 transition-transform"
               [class.rotate-180]="isExpanded()(item.label)"
             >
             </mat-icon>
@@ -102,13 +102,16 @@
                     >
                       <div class="flex items-center">
                         @if (child.icon) {
-                          <mat-icon svgIcon="feather:{{ child.icon }}" class="mr-3 scale-75"></mat-icon>
+                          <mat-icon
+                            svgIcon="feather:{{ child.icon }}"
+                            class="mr-3 scale-75"
+                          ></mat-icon>
                         }
                         <span class="text-left">{{ child.label }}</span>
                       </div>
                       <mat-icon
                         svgIcon="feather:chevron-down"
-                        class="transition-transform scale-75"
+                        class="scale-75 transition-transform"
                         [class.rotate-180]="isExpanded()(child.label)"
                       >
                       </mat-icon>
@@ -117,7 +120,10 @@
                       <div class="rounded-md pl-6">
                         <!-- Recursively render the navigation items -->
                         <ng-container
-                          *ngTemplateOutlet="navigationItemsTemplate; context: { $implicit: child.children }"
+                          *ngTemplateOutlet="
+                            navigationItemsTemplate;
+                            context: { $implicit: child.children }
+                          "
                         ></ng-container>
                       </div>
                     }
@@ -193,7 +199,7 @@
           </div>
           <mat-icon
             svgIcon="feather:chevron-down"
-            class="transition-transform scale-75"
+            class="scale-75 transition-transform"
             [class.rotate-180]="isExpanded()(item.label)"
           >
           </mat-icon>
@@ -202,7 +208,8 @@
           <div class="rounded-md pl-6">
             <!-- Recursively render the navigation items -->
             <ng-container
-              *ngTemplateOutlet="navigationItemsTemplate; context: { $implicit: item.children }"></ng-container>
+              *ngTemplateOutlet="navigationItemsTemplate; context: { $implicit: item.children }"
+            ></ng-container>
           </div>
         }
       </div>
