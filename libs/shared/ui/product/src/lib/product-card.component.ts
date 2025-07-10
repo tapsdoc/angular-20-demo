@@ -3,10 +3,19 @@ import { CurrencyPipe, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { Product } from '@app/components/deferrable-views';
 import { RouterLink } from '@angular/router';
 import { MatChip, MatChipSet } from '@angular/material/chips';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, NgOptimizedImage, CurrencyPipe, MatChipSet, MatChip, TitleCasePipe],
+  imports: [
+    RouterLink,
+    NgOptimizedImage,
+    CurrencyPipe,
+    MatChipSet,
+    MatChip,
+    TitleCasePipe,
+    MatIcon,
+  ],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
