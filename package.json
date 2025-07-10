@@ -68,7 +68,8 @@
     "typescript": "5.8.3",
     "typescript-eslint": "^8.33.1",
     "vite": "^6.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "webpack-bundle-analyzer": "^4.10.2"
   },
   "nx": {
     "includedScripts": []
