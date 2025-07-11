@@ -25,45 +25,10 @@ import { SplashScreenService } from '@app/layout';
 import { MAT_DATE_FORMATS } from '@angular/material/core';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
-import { TitleStrategyService } from '@app/core/utils';
+import { IconService, TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
-import { API_URL, cacheInterceptor } from '@app/core/api';
+import { API_URL, cacheInterceptor, ICONS_URL } from '@app/core/api';
 import { provideLemonade } from '@app/third-party-wrappers';
-
-// Factory function to initialize Feather icons
-function initializeFeatherIcons(injector: Injector): () => Promise<void> {
-  return () => {
-    return new Promise<void>(resolve => {
-      const registry = injector.get(MatIconRegistry);
-      const domSanitizer = injector.get(DomSanitizer);
-      const registerIcons = () => {
-        const windowWithFeather = window as unknown as {
-          feather?: { icons: Record<string, { toSvg(): string }> };
-        };
-
-        if (windowWithFeather.feather && windowWithFeather.feather.icons) {
-          const feather = windowWithFeather.feather;
-          Object.keys(feather.icons).forEach(iconName => {
-            try {
-              const svg = feather.icons[iconName].toSvg();
-              registry.addSvgIconLiteralInNamespace(
-                'feather',
-                iconName,
-                domSanitizer.bypassSecurityTrustHtml(svg),
-              );
-            } catch (error) {
-              console.error(`Error registering feather icon ${iconName}:`, error);
-            }
-          });
-          resolve();
-        } else {
-          setTimeout(registerIcons, 100);
-        }
-      };
-      registerIcons();
-    });
-  };
-}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -83,8 +48,8 @@ export const appConfig: ApplicationConfig = {
     ),
     importProvidersFrom(MatDialogModule),
     provideAppInitializer(() => {
-      const injector = inject(Injector);
-      return initializeFeatherIcons(injector)();
+      const iconService = inject(IconService);
+      return iconService.loadAndRegisterIcons();
     }),
     provideEnvironmentInitializer(() => inject(SplashScreenService)),
     provideLemonade({ includeMaterialIcons: true }),
@@ -121,5 +86,6 @@ export const appConfig: ApplicationConfig = {
     },
     { provide: TitleStrategy, useClass: TitleStrategyService },
     { provide: API_URL, useValue: environment['apiUrl'] },
+    { provide: ICONS_URL, useValue: environment['iconsUrl'] },
   ],
 };
