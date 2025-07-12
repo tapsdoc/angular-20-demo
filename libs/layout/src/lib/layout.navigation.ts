@@ -37,6 +37,12 @@ export class LayoutNavigationService {
         },
         {
           type: 'basic',
+          label: 'Component Outlets',
+          path: '/components/component-outlets',
+          icon: 'grid',
+        },
+        {
+          type: 'basic',
           label: 'Template Outlets',
           path: '/components/template-outlets',
           icon: 'layout',

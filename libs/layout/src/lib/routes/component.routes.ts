@@ -44,6 +44,13 @@ export const ComponentRoutes: Routes = [
       (await import('@app/components/content-projection')).ContentProjectionComponent,
   },
   {
+    path: 'component-outlets',
+    title: 'Component Outlets',
+    data: { breadcrumb: 'Component Outlets' },
+    loadComponent: async () =>
+      (await import('@app/components/component-outlets')).ComponentOutletsComponent,
+  },
+  {
     path: 'template-outlets',
     title: 'Template Outlets',
     data: { breadcrumb: 'Template Outlets' },
