@@ -2,7 +2,7 @@
   class="bg-card group flex h-full transform flex-col overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-surface-container-high hover:shadow-xl"
 >
   <a [routerLink]="[product().id]" class="flex h-full flex-col">
-    <div class="relative overflow-hidden h-64 w-full">
+    <div class="relative h-64 w-full overflow-hidden">
       @defer {
         <img
           [alt]="product().title"
@@ -13,8 +13,9 @@
         />
       } @placeholder {
         <div
-          class="absolute inset-0 flex items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-gray-700">
-          <mat-icon class="w-10 h-10" svgIcon="feather:image"></mat-icon>
+          class="absolute inset-0 flex animate-pulse items-center justify-center rounded-lg bg-gray-300 dark:bg-gray-700"
+        >
+          <mat-icon class="h-10 w-10" svgIcon="feather:image"></mat-icon>
           <span class="sr-only">Loading...</span>
         </div>
       }

@@ -8,14 +8,14 @@ html {
   @apply bg-surface-container text-sm;
   color-scheme: light dark;
   @include mat.theme(
-      (
-        color: (
-          primary: theme.$primary-palette,
-          tertiary: theme.$tertiary-palette,
-        ),
-        typography: Inter,
-        density: -2,
-      )
+    (
+      color: (
+        primary: theme.$primary-palette,
+        tertiary: theme.$tertiary-palette,
+      ),
+      typography: Inter,
+      density: -2,
+    )
   );
 }
 
