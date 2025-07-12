@@ -3,7 +3,7 @@
 >
   <a [routerLink]="[product().id]" class="flex h-full flex-col">
     <div class="relative overflow-hidden h-48 w-full">
-      @defer (on viewport) {
+      @defer {
         <img
           [alt]="product().title"
           [fill]="true"
@@ -11,7 +11,7 @@
           [ngSrc]="product().image"
           class="transition-transform duration-300 group-hover:scale-110"
         />
-      } @placeholder (minimum 500ms) {
+      } @placeholder {
         <div
           class="absolute inset-0 flex items-center justify-center bg-gray-300 rounded-lg animate-pulse dark:bg-gray-700">
           <mat-icon class="w-10 h-10" svgIcon="feather:image"></mat-icon>
@@ -33,14 +33,9 @@
       >
         {{ product().title }}
       </h4>
-      <div class="mb-1 flex items-center">
-        <div class="flex items-center">
-          <app-rating 
-            [value]="product().rating.rate" 
-            [maxStars]="5" 
-            [readonly]="true"
-          ></app-rating>
-          <span class="ml-1 text-sm">{{ product().rating.rate }}</span>
+      <div class="mb-1 flex items-baseline">
+        <div class="inline-flex items-baseline">
+          Rating:<span class="ml-1 text-sm">{{ product().rating.rate }}</span>
         </div>
         <span class="ml-1 text-xs text-gray-500">({{ product().rating.count }})</span>
       </div>
