@@ -27,12 +27,12 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { IconService, TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
-import { API_URL, cacheInterceptor, ICONS_URL } from '@app/core/api';
+import { API_URL, cacheInterceptor, ICONS_URL, retryInterceptor } from '@app/core/api';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideHttpClient(withInterceptors([cacheInterceptor])),
+    provideHttpClient(withInterceptors([cacheInterceptor, retryInterceptor])),
     provideRouter(
       [
         {
