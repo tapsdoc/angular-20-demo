@@ -6,10 +6,10 @@ import { MatIcon } from '@angular/material/icon';
   standalone: true,
   imports: [MatIcon],
   template: `
-    <div class="-mx-4 flex w-full flex-col md:flex-row">
+    <div class="flex w-full flex-col md:flex-row">
       <div class="px-4 md:flex-1">
         <div
-          class="mb-4 flex h-96 w-full animate-pulse items-center justify-center rounded-lg bg-gray-300 dark:bg-gray-700"
+          class="mb-4 flex h-96 w-full animate-pulse items-center justify-center rounded-lg bg-gray-300 dark:bg-gray-700 md:h-[60vh]"
         >
           <mat-icon class="h-16 w-16" svgIcon="feather:image"></mat-icon>
           <span class="sr-only">Loading...</span>
