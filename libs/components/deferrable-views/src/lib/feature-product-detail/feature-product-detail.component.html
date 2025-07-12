@@ -2,13 +2,13 @@
   <div class="flex flex-1 overflow-y-auto">
     <main class="mx-auto container lg:max-w-screen-lg p-4 sm:px-6 mt-10">
       @defer (when productsResource.hasValue()) {
-        <div class="flex flex-col md:flex-row -mx-4">
+        <div class="flex flex-col-reverse md:flex-row -mx-4">
           <div class="md:flex-1 px-4">
             <div class="rounded-lg bg-card mb-4 relative h-96">
               @defer {
                 <img
                   [alt]="productsResource.value()?.title"
-                  class="w-full object-cover rounded-lg absolute inset-0"
+                  class="w-full object-fill rounded-lg absolute inset-0"
                   [ngSrc]="productsResource.value()?.image || ''"
                   [fill]="true"
                   [priority]="true"
@@ -25,7 +25,7 @@
             <p
               class="text-gray-500 text-sm font-semibold tracking-wide">{{ productsResource.value()?.category?.toUpperCase() }}</p>
             <h1 class="text-3xl font-bold my-2">{{ productsResource.value()?.title }}</h1>
-            <p class="text-2xl font-bold mb-4">${{ productsResource.value()?.price }}</p>
+            <p class="text-2xl font-bold mb-4">{{ productsResource.value()?.price | currency }}</p>
             <div class="flex items-center mb-4">
               Rating: {{ productsResource.value()?.rating?.rate }}
               <p class="text-gray-500 text-sm ml-2">({{ productsResource.value()?.rating?.count }} reviews)</p>

@@ -2,14 +2,14 @@
   class="bg-card group flex h-full transform flex-col overflow-hidden transition-all duration-300 hover:scale-105 hover:bg-surface-container-high hover:shadow-xl"
 >
   <a [routerLink]="[product().id]" class="flex h-full flex-col">
-    <div class="relative overflow-hidden h-48 w-full">
+    <div class="relative overflow-hidden h-64 w-full">
       @defer {
         <img
           [alt]="product().title"
           [fill]="true"
           [priority]="true"
           [ngSrc]="product().image"
-          class="transition-transform duration-300 group-hover:scale-110"
+          class="object-fill transition-transform duration-300 group-hover:scale-110"
         />
       } @placeholder {
         <div
