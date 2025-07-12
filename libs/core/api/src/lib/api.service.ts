@@ -1,4 +1,10 @@
-import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpHeaders,
+  HttpParams,
+  httpResource,
+  HttpResponse,
+} from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { CacheHeader, CacheHeaderConfig } from './api.types';
@@ -25,6 +31,34 @@ export class ApiService {
       }
     }
     return this.http.get<T>(`${this.apiUrl}${url}`, { headers, params });
+  }
+
+  public getResource<T>(
+    url: string,
+    params: HttpParams = new HttpParams(),
+    cacheHeaders?: CacheHeaderConfig,
+  ) {
+    let headers = this.headers;
+    if (cacheHeaders) {
+      for (const key in cacheHeaders) {
+        headers = headers.set(key, cacheHeaders[key as CacheHeader]);
+      }
+    }
+
+    return httpResource<T>(() => ({
+      url: `${this.apiUrl}${url}`,
+      method: 'GET',
+      headers,
+      params,
+      reportProgress: true,
+      transferCache: true,
+      keepalive: true,
+      mode: 'cors',
+      redirect: 'error',
+      priority: 'high',
+      cache: 'force-cache',
+      credentials: 'include',
+    }));
   }
 
   public getFile(
