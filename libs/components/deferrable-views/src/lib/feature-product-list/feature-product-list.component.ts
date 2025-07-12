@@ -1,46 +1,34 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  DestroyRef,
-  inject,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ApiService } from '@app/core/api';
 import { Product } from '../deferrable-views.types';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ProductCardComponent } from '@app/shared/ui/product';
+import { ProductCardComponent, ProductCardSkeletonComponent } from '@app/shared/ui/product';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
-import { MatIcon } from '@angular/material/icon';
+import { HttpResourceRef } from '@angular/common/http';
 
 @Component({
   selector: 'app-product-list',
-  imports: [ProductCardComponent, MatIcon, MatPaginator],
+  imports: [ProductCardComponent, MatPaginator, ProductCardSkeletonComponent],
   templateUrl: './feature-product-list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class FeatureProductListComponent implements OnInit {
-  readonly products = signal<Product[]>([]);
+export class FeatureProductListComponent {
+  readonly productsResource: HttpResourceRef<Product[] | undefined>;
   readonly pageSize = signal<number>(6);
   readonly pageIndex = signal<number>(0);
-
-  readonly displayedProducts = computed(() => {
+  readonly products = computed(() => {
+    if (!this.productsResource.hasValue()) return [];
     const start = this.pageIndex() * this.pageSize();
     const end = start + this.pageSize();
-    return this.products().slice(start, end);
+    return this.productsResource.value().slice(start, end);
+  });
+  readonly totalProducts = computed(() => {
+    if (!this.productsResource.hasValue()) return 0;
+    return this.productsResource.value().length;
   });
 
-  readonly totalProducts = computed(() => this.products().length);
-
-  private readonly apiService = inject(ApiService);
-  private readonly destroyRef = inject(DestroyRef);
-
-  ngOnInit() {
-    this.apiService
-      .get<Product[]>('/products')
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(products => this.products.set(products));
+  constructor() {
+    const apiService = inject(ApiService);
+    this.productsResource = apiService.getResource(`/products`);
   }
 
   onPageChange(event: PageEvent): void {
