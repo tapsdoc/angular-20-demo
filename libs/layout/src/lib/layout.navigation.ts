@@ -43,13 +43,13 @@ export class LayoutNavigationService {
             {
               type: 'basic',
               label: 'Component Outlets',
-              path: '/components/component-outlets',
+              path: '/components/dynamic-components/component-outlets',
               icon: 'cloud',
             },
             {
               type: 'basic',
               label: 'View Container Ref',
-              path: '/components/view-container-ref',
+              path: '/components/dynamic-components/view-container-ref',
               icon: 'package',
             },
           ],

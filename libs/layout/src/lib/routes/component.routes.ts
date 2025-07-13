@@ -44,20 +44,21 @@ export const ComponentRoutes: Routes = [
       (await import('@app/components/content-projection')).ContentProjectionComponent,
   },
   {
-    path: 'component-outlets',
-    title: 'Component Outlets',
+    path: 'dynamic-components',
+    title: 'Dynamic Components',
     data: { breadcrumb: 'Component Outlets' },
     children: [
-      { path: '', redirectTo: 'main', pathMatch: 'full' },
+      { path: '', redirectTo: 'view-container-ref', pathMatch: 'full' },
       {
-        path: 'main',
-        title: 'Component Outlets',
+        path: 'view-container-ref',
+        title: 'View Container Ref',
         data: { breadcrumb: { skip: true } },
         loadComponent: async () =>
-          (await import('@app/components/component-outlets')).ComponentOutletsComponent,
+          (await import('@app/components/dynamic-components/view-container-ref'))
+            .ViewContainerRefComponent,
       },
       {
-        path: 'weather-dashboard',
+        path: 'component-outlets',
         title: 'Weather Dashboard',
         data: { breadcrumb: 'Weather Dashboard' },
         loadComponent: async () =>
