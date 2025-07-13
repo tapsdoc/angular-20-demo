@@ -19,6 +19,9 @@
       "@app/components/component-outlets": ["libs/components/component-outlets/src/index.ts"],
       "@app/components/content-projection": ["libs/components/content-projection/src/index.ts"],
       "@app/components/deferrable-views": ["libs/components/deferrable-views/src/index.ts"],
+      "@app/components/dynamic-components/view-container-ref": [
+        "libs/components/dynamic-components/view-container-ref/src/index.ts"
+      ],
       "@app/components/template-outlets": ["libs/components/template-outlets/src/index.ts"],
       "@app/core/api": ["libs/core/api/src/index.ts"],
       "@app/core/directives": ["libs/core/directives/src/index.ts"],
