@@ -3,3 +3,7 @@ export * from './lib/api.tokens';
 export * from './lib/api.service';
 export * from './lib/cache/cache.interceptor';
 export * from './lib/retry/retry.interceptor';
+export * from './lib/rapid-api/rapid-api.types';
+export * from './lib/rapid-api/rapid-api.service';
+export * from './lib/rapid-api/rapid-api.tokens';
+export * from './lib/rapid-api/rapid-api.providers';
