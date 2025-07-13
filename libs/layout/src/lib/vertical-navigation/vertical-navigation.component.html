@@ -30,23 +30,12 @@
             {{ item.label }}
           </div>
           @if (item.children && item.children.length > 0) {
-            @for (child of item.children; track $index) {
-              @if (child.type === 'basic' && child.path) {
-                <a
-                  [routerLink]="child.path"
-                  routerLinkActive="text-primary"
-                  [routerLinkActiveOptions]="{ exact: child.exactMatch || false }"
-                  class="flex items-center px-4 py-1 pl-6 text-on-surface hover:text-primary"
-                  (click)="mobileMenuService.closeMobileMenu()"
-                  (keydown.enter)="mobileMenuService.closeMobileMenu()"
-                >
-                  @if (child.icon) {
-                    <mat-icon svgIcon="feather:{{ child.icon }}" class="mr-3 scale-75"></mat-icon>
-                  }
-                  <span>{{ child.label }}</span>
-                </a>
-              }
-            }
+            <div class="pl-2">
+              <!-- Use the navigationItemsTemplate to recursively render children -->
+              <ng-container
+                *ngTemplateOutlet="navigationItemsTemplate; context: { $implicit: item.children }"
+              ></ng-container>
+            </div>
           }
         </div>
       }
@@ -94,7 +83,7 @@
 
                 <!-- Recursive collapsible items -->
                 @if (child.type === 'collapsible' && child.label) {
-                  <div [class.bg-primary-container]="isExpanded()(child.label)" class="ml-2">
+                  <div [class.bg-primary-container]="isExpanded()(child.label)">
                     <button
                       (click)="toggleExpanded(child.label)"
                       (keydown.enter)="toggleExpanded(child.label)"
@@ -168,6 +157,7 @@
 
 <ng-template #navigationItemsTemplate let-items>
   @for (item of items; track $index) {
+    <!-- Basic navigation item -->
     @if (item.type === 'basic' && item.path) {
       <a
         [routerLink]="item.path"
@@ -180,12 +170,13 @@
         @if (item.icon) {
           <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3 scale-75"></mat-icon>
         }
-        <span>{{ item.label }}</span>
+        <span class="text-left">{{ item.label }}</span>
       </a>
     }
 
+    <!-- Collapsible navigation item -->
     @if (item.type === 'collapsible' && item.label) {
-      <div [class.bg-primary-container]="isExpanded()(item.label)" class="ml-2">
+      <div [class.bg-primary-container]="isExpanded()(item.label)">
         <button
           (click)="toggleExpanded(item.label)"
           (keydown.enter)="toggleExpanded(item.label)"
@@ -195,7 +186,7 @@
             @if (item.icon) {
               <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3 scale-75"></mat-icon>
             }
-            <span>{{ item.label }}</span>
+            <span class="text-left">{{ item.label }}</span>
           </div>
           <mat-icon
             svgIcon="feather:chevron-down"
@@ -213,6 +204,51 @@
           </div>
         }
       </div>
+    }
+
+    <!-- Group navigation item -->
+    @if (item.type === 'group' && item.label) {
+      <div class="my-2 border-b pb-2 dark:border-gray-700">
+        <div class="px-4 text-xs font-semibold uppercase tracking-wider text-secondary">
+          {{ item.label }}
+        </div>
+        @if (item.children && item.children.length > 0) {
+          <div class="pl-2">
+            <!-- Recursively render the navigation items -->
+            <ng-container
+              *ngTemplateOutlet="navigationItemsTemplate; context: { $implicit: item.children }"
+            ></ng-container>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Divider -->
+    @if (item.type === 'divider') {
+      <hr class="my-2 border dark:border-gray-700" />
+    }
+
+    <!-- Spacer -->
+    @if (item.type === 'spacer') {
+      <div class="h-4"></div>
+    }
+
+    <!-- Aside navigation item -->
+    @if (item.type === 'aside' && item.path) {
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="text-primary"
+        [routerLinkActiveOptions]="{ exact: item.exactMatch || false }"
+        matButton="filled"
+        class="bg-tertiary"
+        (click)="mobileMenuService.closeMobileMenu()"
+        (keydown.enter)="mobileMenuService.closeMobileMenu()"
+      >
+        @if (item.icon) {
+          <mat-icon svgIcon="feather:{{ item.icon }}" class="mr-3 scale-75"></mat-icon>
+        }
+        <span>{{ item.label }}</span>
+      </a>
     }
   }
 </ng-template>

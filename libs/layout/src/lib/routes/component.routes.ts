@@ -47,8 +47,23 @@ export const ComponentRoutes: Routes = [
     path: 'component-outlets',
     title: 'Component Outlets',
     data: { breadcrumb: 'Component Outlets' },
-    loadComponent: async () =>
-      (await import('@app/components/component-outlets')).ComponentOutletsComponent,
+    children: [
+      { path: '', redirectTo: 'main', pathMatch: 'full' },
+      {
+        path: 'main',
+        title: 'Component Outlets',
+        data: { breadcrumb: { skip: true } },
+        loadComponent: async () =>
+          (await import('@app/components/component-outlets')).ComponentOutletsComponent,
+      },
+      {
+        path: 'weather-dashboard',
+        title: 'Weather Dashboard',
+        data: { breadcrumb: 'Weather Dashboard' },
+        loadComponent: async () =>
+          (await import('@app/components/component-outlets')).WeatherDashboardComponent,
+      },
+    ],
   },
   {
     path: 'template-outlets',

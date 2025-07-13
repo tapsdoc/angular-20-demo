@@ -36,10 +36,23 @@ export class LayoutNavigationService {
           icon: 'box',
         },
         {
-          type: 'basic',
-          label: 'Component Outlets',
-          path: '/components/component-outlets',
+          type: 'collapsible',
+          label: 'Dynamic Components',
           icon: 'grid',
+          children: [
+            {
+              type: 'basic',
+              label: 'Component Outlets',
+              path: '/components/component-outlets',
+              icon: 'cloud',
+            },
+            {
+              type: 'basic',
+              label: 'View Container Ref',
+              path: '/components/view-container-ref',
+              icon: 'package',
+            },
+          ],
         },
         {
           type: 'basic',

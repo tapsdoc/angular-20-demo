@@ -69,16 +69,19 @@ export class VerticalNavigationComponent implements OnInit {
     const expandedLabels: string[] = [];
     const checkItems = (items: NavItem[]): void => {
       items.forEach(item => {
+        // Check collapsible items
         if (item.type === 'collapsible' && item.children && item.children.length > 0) {
           const hasActiveChild = item.children.some(child => {
             if (child.path && this.isRouteActive(child.path, child.exactMatch || false)) {
               return true;
             }
 
-            if (child.type === 'collapsible' && child.children && child.children.length > 0) {
+            if ((child.type === 'collapsible' || child.type === 'group') && child.children && child.children.length > 0) {
               const hasActiveNestedChild = this.checkForActiveChildren(child.children);
               if (hasActiveNestedChild) {
-                expandedLabels.push(child.label as string);
+                if (child.type === 'collapsible') {
+                  expandedLabels.push(child.label as string);
+                }
                 return true;
               }
             }
@@ -89,6 +92,18 @@ export class VerticalNavigationComponent implements OnInit {
           if (hasActiveChild) {
             expandedLabels.push(item.label as string);
           }
+        }
+
+        // Check group items
+        if (item.type === 'group' && item.children && item.children.length > 0) {
+          item.children.forEach(child => {
+            if (child.type === 'collapsible' && child.children && child.children.length > 0) {
+              const hasActiveNestedChild = this.checkForActiveChildren(child.children);
+              if (hasActiveNestedChild) {
+                expandedLabels.push(child.label as string);
+              }
+            }
+          });
         }
       });
     };
@@ -103,7 +118,7 @@ export class VerticalNavigationComponent implements OnInit {
         return true;
       }
 
-      if (item.type === 'collapsible' && item.children && item.children.length > 0) {
+      if ((item.type === 'collapsible' || item.type === 'group') && item.children && item.children.length > 0) {
         const hasActiveChild = this.checkForActiveChildren(item.children);
         if (hasActiveChild) {
           return true;
