@@ -8,9 +8,8 @@ describe('WeatherDashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WeatherDashboardComponent]
-    })
-    .compileComponents();
+      imports: [WeatherDashboardComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(WeatherDashboardComponent);
     component = fixture.componentInstance;
