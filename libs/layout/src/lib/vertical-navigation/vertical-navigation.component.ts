@@ -76,7 +76,11 @@ export class VerticalNavigationComponent implements OnInit {
               return true;
             }
 
-            if ((child.type === 'collapsible' || child.type === 'group') && child.children && child.children.length > 0) {
+            if (
+              (child.type === 'collapsible' || child.type === 'group') &&
+              child.children &&
+              child.children.length > 0
+            ) {
               const hasActiveNestedChild = this.checkForActiveChildren(child.children);
               if (hasActiveNestedChild) {
                 if (child.type === 'collapsible') {
@@ -118,7 +122,11 @@ export class VerticalNavigationComponent implements OnInit {
         return true;
       }
 
-      if ((item.type === 'collapsible' || item.type === 'group') && item.children && item.children.length > 0) {
+      if (
+        (item.type === 'collapsible' || item.type === 'group') &&
+        item.children &&
+        item.children.length > 0
+      ) {
         const hasActiveChild = this.checkForActiveChildren(item.children);
         if (hasActiveChild) {
           return true;

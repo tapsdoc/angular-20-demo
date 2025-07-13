@@ -1,7 +1,6 @@
 import {
   ApplicationConfig,
   ErrorHandler,
-  importProvidersFrom,
   inject,
   Injector,
   provideAppInitializer,
@@ -22,12 +21,11 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
 import { SplashScreenService } from '@app/layout';
-import { MAT_DATE_FORMATS } from '@angular/material/core';
-import { MatDialogModule } from '@angular/material/dialog';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { IconService, TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
 import { API_URL, ICONS_URL, retryInterceptor } from '@app/core/api';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -45,30 +43,16 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withComponentInputBinding(),
     ),
-    importProvidersFrom(MatDialogModule),
     provideAppInitializer(() => {
       const iconService = inject(IconService);
       return iconService.loadAndRegisterIcons();
     }),
+    provideCharts(withDefaultRegisterables()),
     provideEnvironmentInitializer(() => inject(SplashScreenService)),
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: {
         appearance: 'outline',
-      },
-    },
-    {
-      provide: MAT_DATE_FORMATS,
-      useValue: {
-        parse: { dateInput: 'dd/MM/yyyy', timeInput: 'HH:mm' },
-        display: {
-          dateInput: 'dd/MM/yyyy',
-          monthYearLabel: 'MM yyyy',
-          dateA11yLabel: 'dd/MM/yyyy',
-          monthYearA11yLabel: 'MMMM yyyy',
-          timeInput: 'HH:mm',
-          timeOptionLabel: 'HH:mm',
-        },
       },
     },
     {
