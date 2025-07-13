@@ -6,7 +6,7 @@ import { API_URL } from './api.tokens';
 @Injectable({ providedIn: 'root' })
 export class ApiService extends AbstractApiService {
   private readonly apiUrl = inject(API_URL);
-  
+
   constructor() {
     super(inject(HttpClient));
   }
