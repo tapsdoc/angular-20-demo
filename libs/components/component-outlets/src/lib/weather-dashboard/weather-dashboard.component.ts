@@ -60,7 +60,7 @@ export class WeatherDashboardComponent {
   private createWeatherResource(): HttpResourceRef<WeatherReport | undefined> {
     return runInInjectionContext(this.injector, () => {
       const service = inject(RapidApiService);
-      return service.getResource<WeatherReport>('/city', this.params());
+      return service.getResource<WeatherReport>('/city', this.params);
     });
   }
 }
