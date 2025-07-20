@@ -25,6 +25,7 @@
       "@app/components/template-outlets": ["libs/components/template-outlets/src/index.ts"],
       "@app/core/api": ["libs/core/api/src/index.ts"],
       "@app/core/directives": ["libs/core/directives/src/index.ts"],
+      "@app/core/pipes": ["libs/core/pipes/src/index.ts"],
       "@app/core/types": ["libs/core/types/src/index.ts"],
       "@app/core/utils": ["libs/core/utils/src/index.ts"],
       "@app/dependency-injection/dependency-providers": [
