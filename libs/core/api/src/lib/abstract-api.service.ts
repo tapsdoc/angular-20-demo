@@ -8,9 +8,10 @@ import {
 } from '@angular/common/http';
 import { CacheHeader, CacheHeaderConfig } from './api.types';
 import { map, Observable } from 'rxjs';
+import { Signal } from '@angular/core';
 
 export abstract class AbstractApiService {
-  constructor(protected readonly http: HttpClient) {}
+  protected constructor(protected readonly http: HttpClient) {}
 
   abstract get headers(): HttpHeaders;
 
@@ -30,7 +31,7 @@ export abstract class AbstractApiService {
 
   getResource<T>(
     url: string,
-    params: HttpParams = new HttpParams(),
+    params?: Signal<HttpParams>,
     cacheHeaders?: CacheHeaderConfig,
   ): HttpResourceRef<T | undefined> {
     let headers = this.headers;
@@ -44,7 +45,7 @@ export abstract class AbstractApiService {
       url: `${this.getBaseUrl()}${url}`,
       method: 'GET',
       headers,
-      params,
+      params: params ? params() : undefined,
       reportProgress: true,
       transferCache: true,
       keepalive: true,
