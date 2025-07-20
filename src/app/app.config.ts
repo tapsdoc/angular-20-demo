@@ -25,7 +25,15 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { IconService, TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
 import { API_URL, ICONS_URL, retryInterceptor } from '@app/core/api';
-import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+import { provideCharts } from 'ng2-charts';
+import {
+  BarController,
+  Colors,
+  DoughnutController,
+  Legend,
+  LineController,
+  Tooltip,
+} from 'chart.js';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -47,12 +55,15 @@ export const appConfig: ApplicationConfig = {
       const iconService = inject(IconService);
       return iconService.loadAndRegisterIcons();
     }),
-    provideCharts(withDefaultRegisterables()),
+    provideCharts({
+      registerables: [BarController, DoughnutController, LineController, Legend, Colors, Tooltip],
+    }),
     provideEnvironmentInitializer(() => inject(SplashScreenService)),
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
       useValue: {
-        appearance: 'outline',
+        appearance: 'fill',
+        subscriptSizing: 'dynamic',
       },
     },
     {
