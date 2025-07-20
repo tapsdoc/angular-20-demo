@@ -77,10 +77,9 @@
 /* -------------------------------------------------------------------------- */
 :root {
   @include mat.form-field-overrides(
-    (
-      container-height: 12px,
-      container-vertical-padding: 6px,
-    )
+      (
+        container-height: 12px,
+      )
   );
 }
 
