@@ -1,0 +1,11 @@
+services:
+  ng-v20:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        app: angular-19
+    container_name: ng-v20
+    image: angular/ng-v20
+    ports:
+      - "9900:80"
