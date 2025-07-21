@@ -25,54 +25,164 @@
           </div>
         </div>
       </header>
-      <main class="container mx-auto p-4 sm:p-6 lg:max-w-screen-lg">
+      <main class="container mx-auto p-4 sm:p-6 lg:max-w-screen-xl">
         <h2 class="my-4 text-center text-2xl sm:text-3xl md:mb-8 md:text-4xl">
           ViewContainerRef - Imperative
         </h2>
         <div class="flex flex-col gap-4">
           @defer (when cashflow.hasValue()) {
             <div class="grid grid-cols-auto">
-              @for (flow of cashflow.value()?.data?.cash_flow?.slice(0, 3); track flow.date; let i = $index) {
+              @if (cashflow.value()?.data?.cash_flow?.[0]; as current_cash_flow) {
+                <!-- Net Income Card -->
                 <div class="bg-card p-6 rounded-lg shadow-sm">
                   <h3 class="text-outline text-sm font-medium">
-                    @switch (i) {
-                      @case (0) {
-                        Net Income
-                      }
-                      @case (1) {
-                        Free Cash Flow
-                      }
-                      @case (2) {
-                        Net Change in Cash
-                      }
-                      @default {
-                        Cash Flow
-                      }
-                    }
+                    Net Income
                   </h3>
                   <div class="flex justify-between items-center mt-2">
                     <p class="text-3xl font-bold text-secondary">
-                      {{ flow.currency }} {{
-                        (i === 0 ? flow.net_income :
-                          i === 1 ? flow.free_cash_flow :
-                            flow.net_change_in_cash) | numberShorten
-                      }}
+                      {{ current_cash_flow.currency }} {{ current_cash_flow.net_income | numberShorten }}
                     </p>
-                    <div
-                      class="flex items-center"
-                      [class.text-green-500]="i === 0 || i === 1"
-                      [class.text-error]="i === 2"
-                    >
-                      <mat-icon [svgIcon]="i === 0 || i === 1 ? 'feather:arrow-up' : 'feather:arrow-down'"></mat-icon>
-                      <span class="font-semibold">{{ i === 0 ? '+15%' : i === 1 ? '+8%' : '-3%' }}</span>
-                    </div>
+                    @if (netIncomePercentage(); as percentage) {
+                      <div class="flex items-center"
+                           [class]="percentage.isPositive ? 'text-green-500' : 'text-red-500'">
+                        <mat-icon
+                          [svgIcon]="percentage.isPositive ? 'feather:arrow-up' : 'feather:arrow-down'"></mat-icon>
+                        <span class="font-semibold">{{ percentage.isPositive ? '+' : '' }}{{ percentage.percentage }}
+                          %</span>
+                      </div>
+                    } @else {
+                      <div class="flex items-center text-gray-400">
+                        <mat-icon svgIcon="feather:minus"></mat-icon>
+                        <span class="font-semibold">N/A</span>
+                      </div>
+                    }
                   </div>
                 </div>
-              } @empty {
+
+                <!-- Free Cash Flow Card -->
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <h3 class="text-outline text-sm font-medium">
+                    Free Cash Flow
+                  </h3>
+                  <div class="flex justify-between items-center mt-2">
+                    <p class="text-3xl font-bold text-secondary">
+                      {{ current_cash_flow.currency }} {{ current_cash_flow.free_cash_flow | numberShorten }}
+                    </p>
+                    @if (freeCashFlowPercentage(); as percentage) {
+                      <div class="flex items-center"
+                           [class]="percentage.isPositive ? 'text-green-500' : 'text-red-500'">
+                        <mat-icon
+                          [svgIcon]="percentage.isPositive ? 'feather:arrow-up' : 'feather:arrow-down'"></mat-icon>
+                        <span class="font-semibold">{{ percentage.isPositive ? '+' : '' }}{{ percentage.percentage }}
+                          %</span>
+                      </div>
+                    } @else {
+                      <div class="flex items-center text-gray-400">
+                        <mat-icon svgIcon="feather:minus"></mat-icon>
+                        <span class="font-semibold">N/A</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Net Change in Cash Card -->
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <h3 class="text-outline text-sm font-medium">
+                    Net Change in Cash
+                  </h3>
+                  <div class="flex justify-between items-center mt-2">
+                    <p class="text-3xl font-bold text-secondary">
+                      {{ current_cash_flow.currency }} {{ current_cash_flow.net_change_in_cash | numberShorten }}
+                    </p>
+                    @if (netChangeInCashPercentage(); as percentage) {
+                      <div class="flex items-center"
+                           [class]="percentage.isPositive ? 'text-green-500' : 'text-red-500'">
+                        <mat-icon
+                          [svgIcon]="percentage.isPositive ? 'feather:arrow-up' : 'feather:arrow-down'"></mat-icon>
+                        <span class="font-semibold">{{ percentage.isPositive ? '+' : '' }}{{ percentage.percentage }}
+                          %</span>
+                      </div>
+                    } @else {
+                      <div class="flex items-center text-gray-400">
+                        <mat-icon svgIcon="feather:minus"></mat-icon>
+                        <span class="font-semibold">N/A</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              } @else {
                 <div class="col-span-3 text-center">
                   <h3>No cash flow data available</h3>
                 </div>
               }
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              <div class="md:grid-cols-1 lg:col-span-2 space-y-6">
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <h3 class="font-semibold text-on-surface-variant mb-4">Chart Type</h3>
+                  <mat-button-toggle-group [formControl]="chartTypeControl" aria-label="Chart Type" class="w-full flex">
+                    <mat-button-toggle class="flex-1 min-w-0" value="line">
+                      <mat-icon class="mr-2" svgIcon="feather:activity"></mat-icon>
+                      <span class="hidden lg:inline">Line</span>
+                    </mat-button-toggle>
+                    <mat-button-toggle class="flex-1 min-w-0" value="doughnut">
+                      <mat-icon class="mr-2" svgIcon="feather:pie-chart"></mat-icon>
+                      <span class="hidden lg:inline">Doughnut</span>
+                    </mat-button-toggle>
+                    <mat-button-toggle class="flex-1 min-w-0" value="bar">
+                      <mat-icon class="mr-2" svgIcon="feather:bar-chart"></mat-icon>
+                      <span class="hidden lg:inline">Bar</span>
+                    </mat-button-toggle>
+                  </mat-button-toggle-group>
+                </div>
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <h3 class="font-semibold text-on-surface-variant mb-4">Chart Settings</h3>
+                  <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                      <span class="text-outline">Data Points</span>
+                      <div
+                        class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <mat-checkbox></mat-checkbox>
+                      </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-outline">Grid Lines</span>
+                      <div
+                        class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <mat-checkbox></mat-checkbox>
+                      </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-outline">Legend</span>
+                      <div
+                        class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <mat-checkbox></mat-checkbox>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="md:grid-cols-1 lg:col-span-3 grid grid-cols-1 gap-6">
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-semibold text-on-surface-variant">Cash Flow Analysis</h3>
+                    <div class="flex items-center space-x-2 text-outline">
+                    </div>
+                  </div>
+                  <!-- Dynamic Chart Container -->
+                  <div class="mt-4">
+                    <ng-container #chartContainer></ng-container>
+                  </div>
+                </div>
+                <div class="bg-card p-6 rounded-lg shadow-sm">
+                  <div class="flex justify-between items-center mb-4">
+                  </div>
+                  <div class="overflow-x-auto">
+                    TABLE
+                  </div>
+                </div>
+              </div>
             </div>
           } @placeholder {
             <div class="grid grid-cols-auto">
@@ -93,70 +203,6 @@
               <h3>Error loading cash flow data</h3>
             </div>
           }
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-            <div class="md:grid-cols-1 lg:col-span-2 space-y-6">
-              <div class="bg-card p-6 rounded-lg shadow-sm">
-                <h3 class="font-semibold text-on-surface-variant mb-4">Chart Type</h3>
-                <mat-button-toggle-group [formControl]="chartTypeControl" aria-label="Chart Type" class="w-full flex">
-                  <mat-button-toggle class="flex-1 min-w-0" value="line">
-                    <mat-icon class="mr-2" svgIcon="feather:activity"></mat-icon>
-                    <span class="hidden lg:inline">Line</span>
-                  </mat-button-toggle>
-                  <mat-button-toggle class="flex-1 min-w-0" value="doughnut">
-                    <mat-icon class="mr-2" svgIcon="feather:pie-chart"></mat-icon>
-                    <span class="hidden lg:inline">Doughnut</span>
-                  </mat-button-toggle>
-                  <mat-button-toggle class="flex-1 min-w-0" value="area">
-                    <mat-icon class="mr-2" svgIcon="feather:bar-chart"></mat-icon>
-                    <span class="hidden lg:inline">Bar</span>
-                  </mat-button-toggle>
-                </mat-button-toggle-group>
-              </div>
-              <div class="bg-card p-6 rounded-lg shadow-sm">
-                <h3 class="font-semibold text-on-surface-variant mb-4">Chart Settings</h3>
-                <div class="space-y-2">
-                  <div class="flex justify-between items-center">
-                    <span class="text-outline">Data Points</span>
-                    <div
-                      class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
-                      <mat-checkbox></mat-checkbox>
-                    </div>
-                  </div>
-                  <div class="flex justify-between items-center">
-                    <span class="text-outline">Grid Lines</span>
-                    <div
-                      class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
-                      <mat-checkbox></mat-checkbox>
-                    </div>
-                  </div>
-                  <div class="flex justify-between items-center">
-                    <span class="text-outline">Legend</span>
-                    <div
-                      class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
-                      <mat-checkbox></mat-checkbox>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="md:grid-cols-1 lg:col-span-3 grid grid-cols-1 gap-6">
-              <div class="bg-card p-6 rounded-lg shadow-sm">
-                <div class="flex justify-between items-center mb-4">
-                  <h3 class="font-semibold text-on-surface-variant">Cash Flow Analysis</h3>
-                  <div class="flex items-center space-x-2 text-outline">
-                  </div>
-                </div>
-              </div>
-              <div class="bg-card p-6 rounded-lg shadow-sm">
-                <div class="flex justify-between items-center mb-4">
-                </div>
-                <div class="overflow-x-auto">
-                  TABLE
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </main>
     </div>

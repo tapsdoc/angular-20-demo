@@ -1,3 +1,5 @@
+import { ChartConfiguration, ChartData } from 'chart.js';
+
 export enum Period {
   Quarterly = 'QUARTERLY',
   Annually = 'ANNUALLY',
@@ -22,4 +24,12 @@ export interface CompanyCashFlow {
   type: string;
   cash_flow: CashFlow[];
   period: string;
+}
+
+export type ChartType = 'line' | 'bar' | 'doughnut';
+
+export interface ChartConfig {
+  type: ChartType;
+  data: ChartData;
+  options?: ChartConfiguration['options'];
 }
