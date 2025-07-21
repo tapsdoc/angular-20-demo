@@ -130,25 +130,6 @@ export class ViewContainerRefComponent {
     }
 
     componentRef.setInput('cashflow', data);
-    //componentRef.setInput('config', this.getChartConfig(chartType));
-  }
-
-  private getChartConfig(chartType: ChartType) {
-    const baseConfig = {
-      responsive: true,
-      maintainAspectRatio: false,
-    };
-
-    switch (chartType) {
-      case 'line':
-        return { ...baseConfig, tension: 0.4 };
-      case 'bar':
-        return { ...baseConfig, indexAxis: 'x' };
-      case 'doughnut':
-        return { ...baseConfig, cutout: '60%' };
-      default:
-        return baseConfig;
-    }
   }
 
   private calculatePercentageChange(
