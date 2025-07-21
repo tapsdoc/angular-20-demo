@@ -11,16 +11,22 @@ export class NumberShortenPipe implements PipeTransform {
 
     if (isNaN(num)) return value.toString();
 
-    if (num < 1000) return num.toString();
+    // Handle the sign separately
+    const isNegative = num < 0;
+    const absNum = Math.abs(num);
+
+    if (absNum < 1000) return num.toString();
 
     const units = ['K', 'M', 'B', 'T'];
-    const unit = Math.min(Math.floor(Math.log10(num) / 3), units.length);
-    const shortenedNum = num / Math.pow(1000, unit);
+    const unit = Math.min(Math.floor(Math.log10(absNum) / 3), units.length);
+    const shortenedNum = absNum / Math.pow(1000, unit);
 
     // Handle decimal places
     const decimalPlaces = shortenedNum % 1 === 0 ? 0 : decimals;
 
-    // Round and format
-    return shortenedNum.toFixed(decimalPlaces) + units[unit - 1];
+    // Round and format with sign
+    const formattedNum = shortenedNum.toFixed(decimalPlaces);
+    const sign = isNegative ? '-' : '';
+    return sign + formattedNum + units[unit - 1];
   }
 }

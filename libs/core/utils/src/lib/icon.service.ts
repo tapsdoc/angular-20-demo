@@ -1,6 +1,5 @@
-// libs/core/utils/src/lib/icon.service.ts
 import { DOCUMENT } from '@angular/common';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ICONS_URL } from '@app/core/api';
@@ -11,13 +10,13 @@ export class IconService {
   private readonly document = inject(DOCUMENT);
   private readonly matIconRegistry = inject(MatIconRegistry);
   private readonly domSanitizer = inject(DomSanitizer);
-  private scriptLoaded = false;
+  private scriptLoaded = signal(false);
 
   /**
    * Loads the Feather icons script and registers all icons
    */
   loadAndRegisterIcons(): Promise<void> {
-    if (this.scriptLoaded) {
+    if (this.scriptLoaded()) {
       return Promise.resolve();
     }
 
@@ -28,7 +27,7 @@ export class IconService {
       script.defer = true;
       script.onload = () => {
         this.registerFeatherIcons().then(() => {
-          this.scriptLoaded = true;
+          this.scriptLoaded.set(true);
           resolve();
         });
       };
