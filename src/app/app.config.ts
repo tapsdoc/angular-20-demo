@@ -8,13 +8,11 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import {
-  PreloadAllModules,
   provideRouter,
   TitleStrategy,
   withComponentInputBinding,
   withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
-  withPreloading,
 } from '@angular/router';
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { MatIconRegistry } from '@angular/material/icon';
@@ -25,15 +23,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { IconService, TitleStrategyService } from '@app/core/utils';
 import { environment } from '../environments/environment';
 import { API_URL, ICONS_URL, retryInterceptor } from '@app/core/api';
-import { provideCharts } from 'ng2-charts';
-import {
-  BarController,
-  Colors,
-  DoughnutController,
-  Legend,
-  LineController,
-  Tooltip,
-} from 'chart.js';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -46,7 +36,6 @@ export const appConfig: ApplicationConfig = {
           loadChildren: async () => (await import('@app/layout')).LayoutRoutes,
         },
       ],
-      withPreloading(PreloadAllModules),
       withEnabledBlockingInitialNavigation(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withComponentInputBinding(),
@@ -55,9 +44,7 @@ export const appConfig: ApplicationConfig = {
       const iconService = inject(IconService);
       return iconService.loadAndRegisterIcons();
     }),
-    provideCharts({
-      registerables: [BarController, DoughnutController, LineController, Legend, Colors, Tooltip],
-    }),
+    provideCharts(withDefaultRegisterables()),
     provideEnvironmentInitializer(() => inject(SplashScreenService)),
     {
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
