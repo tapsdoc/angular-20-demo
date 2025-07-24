@@ -1,10 +1,9 @@
 import { Route } from '@angular/router';
-import { LayoutComponent } from './layout.component';
 
 export const LayoutRoutes: Route[] = [
   {
     path: '',
-    component: LayoutComponent,
+    loadComponent: async () => (await import('./layout.component')).LayoutComponent,
     children: [
       { path: '', redirectTo: 'components', pathMatch: 'full' },
       {
