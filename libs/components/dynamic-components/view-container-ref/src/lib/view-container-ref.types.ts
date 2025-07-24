@@ -2,7 +2,7 @@ import { ChartConfiguration, ChartData } from 'chart.js';
 
 export enum Period {
   Quarterly = 'QUARTERLY',
-  Annually = 'ANNUALLY',
+  Annual = 'ANNUAL',
 }
 
 export interface CashFlow {

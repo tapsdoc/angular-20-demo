@@ -25,7 +25,7 @@
           </div>
         </div>
       </header>
-      <main class="container mx-auto p-4 sm:p-6 lg:max-w-screen-xl">
+      <main class="mx-auto p-4 sm:p-6 lg:max-w-screen-xl">
         <h2 class="my-4 text-center text-2xl sm:text-3xl md:mb-8 md:text-4xl">
           ViewContainerRef - Imperative
         </h2>
@@ -167,20 +167,57 @@
                 <div class="bg-card p-6 rounded-lg shadow-sm">
                   <div class="flex justify-between items-center mb-4">
                     <h3 class="font-semibold text-on-surface-variant">Cash Flow Analysis</h3>
-                    <div class="flex items-center space-x-2 text-outline">
-                    </div>
                   </div>
                   <!-- Dynamic Chart Container -->
                   <div class="mt-4">
                     <ng-container #chartContainer></ng-container>
                   </div>
                 </div>
-                <div class="bg-card p-6 rounded-lg shadow-sm">
-                  <div class="flex justify-between items-center mb-4">
-                  </div>
-                  <div class="overflow-x-auto">
-                    TABLE
-                  </div>
+              </div>
+              <div class="md:col-span-2 lg:col-span-5 bg-card p-6 rounded-lg shadow-sm">
+                <div>
+                  <app-table
+                    [caption]="'Cash Flow Analysis'"
+                    [columnDefs]="[
+                      { key: 'date', header: 'Period', template: dateCol },
+                      { key: 'net_income', header: 'Net Income', template: netIncomeCol },
+                      { key: 'cash_from_operations', header: 'Operating Cash Flow', template: cashFromOperationsCol },
+                      { key: 'free_cash_flow', header: 'Free Cash Flow', template: freeCashFlowCol },
+                      { key: 'net_change_in_cash', header: 'Net Change in Cash', template: netChangeInCashCol },
+                    ]"
+                    [dataSource]="dataSource()"
+                    [loading]="cashflow.isLoading()"
+                    [paginationTotal]="cashflow.value()?.data?.cash_flow?.length || 0"
+                  />
+
+                  <ng-template #dateCol let-cashflow>
+                    <div class="whitespace-nowrap pr-6">{{ cashflow.date | date: 'mediumDate' }}
+                    </div>
+                  </ng-template>
+
+                  <ng-template #netIncomeCol let-cashflow>
+                    <div
+                      class="whitespace-nowrap pr-6 text-right"> {{ cashflow.currency }} {{ cashflow.net_income | numberShorten }}
+                    </div>
+                  </ng-template>
+
+                  <ng-template #cashFromOperationsCol let-cashflow>
+                    <div
+                      class="whitespace-nowrap pr-6 text-right"> {{ cashflow.currency }} {{ cashflow.cash_from_operations | numberShorten }}
+                    </div>
+                  </ng-template>
+
+                  <ng-template #netChangeInCashCol let-cashflow>
+                    <div
+                      class="whitespace-nowrap text-right"> {{ cashflow.currency }} {{ cashflow.net_change_in_cash | numberShorten }}
+                    </div>
+                  </ng-template>
+
+                  <ng-template #freeCashFlowCol let-cashflow>
+                    <div
+                      class="whitespace-nowrap pr-6 text-right"> {{ cashflow.currency }} {{ cashflow.free_cash_flow | numberShorten }}
+                    </div>
+                  </ng-template>
                 </div>
               </div>
             </div>

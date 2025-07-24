@@ -4,6 +4,7 @@ import {
   computed,
   effect,
   inject,
+  inputBinding,
   linkedSignal,
   signal,
   viewChild,
@@ -13,7 +14,7 @@ import { CommonModule } from '@angular/common';
 import { MatFormField } from '@angular/material/input';
 import { MatIcon } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
-import { ChartType, CompanyCashFlow, Period } from './view-container-ref.types';
+import { CashFlow, ChartType, CompanyCashFlow, Period } from './view-container-ref.types';
 import { MatButton } from '@angular/material/button';
 import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { FinanceDataBaseHttpResponse, provideRapidApi, RapidApiService } from '@app/core/api';
@@ -25,6 +26,8 @@ import { NumberShortenPipe } from '@app/core/pipes';
 import { LineChartComponent } from './line-chart/line-chart.component';
 import { BarChartComponent } from './bar-chart/bar-chart.component';
 import { DoughnutChartComponent } from './doughnut-chart/doughnut-chart.component';
+import { MatTableDataSource } from '@angular/material/table';
+import { TableComponent } from '@app/shared/ui/table';
 
 @Component({
   selector: 'app-view-container-ref',
@@ -40,6 +43,7 @@ import { DoughnutChartComponent } from './doughnut-chart/doughnut-chart.componen
     MatButtonToggleGroup,
     MatCheckbox,
     NumberShortenPipe,
+    TableComponent,
   ],
   templateUrl: './view-container-ref.component.html',
   styleUrl: './view-container-ref.component.scss',
@@ -52,9 +56,9 @@ import { DoughnutChartComponent } from './doughnut-chart/doughnut-chart.componen
   ],
 })
 export class ViewContainerRefComponent {
-  chartType = signal<ChartType>('line');
-  company = signal('AAPL:NASDAQ');
-  period = signal<Period>(Period.Quarterly);
+  readonly chartType = signal<ChartType>('line');
+  readonly company = signal('AAPL:NASDAQ');
+  readonly period = signal<Period>(Period.Quarterly);
 
   readonly formBuilder = inject(NonNullableFormBuilder);
   readonly chartTypeControl = this.formBuilder.control<ChartType>('line');
@@ -82,6 +86,9 @@ export class ViewContainerRefComponent {
     if (!data || data.length < 2) return null;
     return this.calculatePercentageChange(data[0].net_change_in_cash, data[1].net_change_in_cash);
   });
+  readonly dataSource = computed(
+    () => new MatTableDataSource<CashFlow>(this.cashflow.value()?.data?.cash_flow),
+  );
   protected readonly periodTypes = Object.values(Period).map(period => period.toString());
 
   constructor() {
@@ -114,22 +121,25 @@ export class ViewContainerRefComponent {
     if (!container) return;
 
     container.clear();
-    let componentRef;
     switch (chartType) {
       case 'line':
-        componentRef = container.createComponent(LineChartComponent);
+        container.createComponent(LineChartComponent, {
+          bindings: [inputBinding('cashflow', signal(data))],
+        });
         break;
       case 'bar':
-        componentRef = container.createComponent(BarChartComponent);
+        container.createComponent(BarChartComponent, {
+          bindings: [inputBinding('cashflow', signal(data))],
+        });
         break;
       case 'doughnut':
-        componentRef = container.createComponent(DoughnutChartComponent);
+        container.createComponent(DoughnutChartComponent, {
+          bindings: [inputBinding('cashflow', signal(data))],
+        });
         break;
       default:
         return;
     }
-
-    componentRef.setInput('cashflow', data);
   }
 
   private calculatePercentageChange(
