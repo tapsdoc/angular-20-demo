@@ -4,7 +4,13 @@
       <caption [innerText]="caption()" class="sr-only"></caption>
       @for (col of columnDefs(); track col) {
         <ng-container [matColumnDef]="col.key">
-          <th *matHeaderCellDef mat-header-cell>{{ col.header }}</th>
+          @if ($first) {
+            <th *matHeaderCellDef mat-header-cell class="font-semibold text-base text-left">{{ col.header }}</th>
+          } @else if ($last) {
+            <th *matHeaderCellDef mat-header-cell class="font-semibold text-base text-right">{{ col.header }}</th>
+          } @else {
+            <th *matHeaderCellDef mat-header-cell class="font-semibold text-base text-center">{{ col.header }}</th>
+          }
           <td *matCellDef="let row" mat-cell>
             <ng-container
               *ngTemplateOutlet="col.template; context: { $implicit: row }"
