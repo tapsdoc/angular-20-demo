@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm view:*)",
+      "Bash(npx nx migrate:*)",
+      "Bash(where npm)",
+      "Bash(npm:*)",
+      "Bash(node_modules\\.bin\\nx migrate:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
